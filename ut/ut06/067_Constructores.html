@@ -1971,10 +1971,38 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#sobrecarga-del-constructor" class="md-nav__link">
+  <a href="#1-crear-un-objeto-e-inicializar-sus-atributos" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Sobrecarga del constructor
+        1. Crear un objeto e inicializar sus atributos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Crear un objeto e inicializar sus atributos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-ocurre-al-ejecutar-ordenador-aula-new-ordenadoraula-01-16" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué ocurre al ejecutar Ordenador aula = new Ordenador("Aula 01", 16);?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-diferencias-entre-un-constructor-y-un-metodo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Diferencias entre un constructor y un método
       
     </span>
   </a>
@@ -1982,13 +2010,141 @@
 </li>
       
         <li class="md-nav__item">
-  <a href="#constructor-copia" class="md-nav__link">
+  <a href="#3-constructor-por-defecto-y-constructor-sin-parametros" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Constructor copia
+        3. Constructor por defecto y constructor sin parámetros
       
     </span>
   </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sobrecarga-y-encadenamiento-de-constructores" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sobrecarga y encadenamiento de constructores
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sobrecarga y encadenamiento de constructores">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-crear-un-punto-de-tres-maneras" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo · Crear un punto de tres maneras
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dos-usos-de-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Dos usos de this
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-constructor-de-copia" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Constructor de copia
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="5. Constructor de copia">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-ocurre-si-un-atributo-es-un-array" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        ¿Qué ocurre si un atributo es un array?
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-el-patron-de-diseno-builder-en-java" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. El patrón de diseño Builder en Java
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. El patrón de diseño Builder en Java">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#que-vera-quien-utilice-la-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Qué verá quien utilice la clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#implementacion-completa" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Implementación completa
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#como-funciona-el-encadenamiento" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cómo funciona el encadenamiento
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#cuando-elegir-cada-opcion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Cuándo elegir cada opción
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
   
 </li>
       
@@ -2233,84 +2389,555 @@
 
 
 <h1 id="los-constructores">Los constructores<a class="headerlink" href="#los-constructores" title="Permanent link">¶</a></h1>
-<p>Un constructor es un método que es llamado automáticamente al crear un objeto de una clase, es decir al usar la instrucción <code>new</code>. Son métodos especiales que sirven para inicializar las instancias de una clase. Su función es inicializar el objeto y sirve para asegurarnos que los objetos siempre contengan valores
-válidos. Sin embargo, los constructores no tienen un tipo de devolución explicito. Normalmente, se usa un constructor para dar valores iniciales a las variables de instancia definidas por la clase, o para realizar cualquier otro procedimiento de inicio requerido para crear un objeto completamente formado.</p>
-<p>Todas las clases tienen constructores, definido explícitamente en el código o no, porque Java proporciona automáticamente un constructor predeterminado o por defecto. En este caso, las variables de miembro no inicializadas tienen sus valores predeterminados, que son cero, <code>null</code> y <code>false</code>, para tipos numéricos, tipos de referencia y booleanos, respectivamente. Una vez que defines tu propio constructor, el constructor predeterminado ya no se usa.</p>
-<p>Los constructores también se pueden sobrecargar, como cualquier método, variando la cantidad de parámetros que reciben.</p>
-<p>Cuando se crea un objeto de Java se realizan las siguientes operaciones de forma automática:</p>
-<ol>
-<li>Se asigna memoria para el objeto.</li>
-<li>Se inicializan los atributos de ese objeto con los valores predeterminados por el sistema.</li>
-<li>Se llama al constructor de la clase que puede ser uno entre varios.</li>
-</ol>
-<p>El constructor de una clase tiene las siguientes características:</p>
-<ul>
-<li>Tiene el mismo nombre que la clase a la que pertenece.</li>
-<li>En una clase puede haber varios constructores con el mismo nombre y distinto número de argumentos (se puede sobrecargar).</li>
-<li>No se hereda.</li>
-<li>No puede devolver ningún valor (tampoco void).</li>
-<li>Habitualmente se declara público para que pueda ser invocado incluso desde fuera del paquete donde se desee crear un objeto de esa clase.</li>
-</ul>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">MiClase.java</label><label for="__tabbed_1_2">App.java</label></div>
+<p>Al crear un ordenador para el inventario del aula queremos que tenga un modelo y una cantidad válida de memoria RAM desde el primer momento. Un <strong>constructor</strong> define cómo se inicializa cada objeto y permite comprobar que los datos recibidos son válidos.</p>
+<p>En los ejemplos usaremos Java 21. Cada pareja de pestañas contiene dos archivos que forman un programa independiente. Guarda cada archivo con el nombre indicado y ejecuta la clase que contiene <code>main</code>.</p>
+<h2 id="1-crear-un-objeto-e-inicializar-sus-atributos">1. Crear un objeto e inicializar sus atributos<a class="headerlink" href="#1-crear-un-objeto-e-inicializar-sus-atributos" title="Permanent link">¶</a></h2>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Ordenador.java</label><label for="__tabbed_1_2">App.java</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MiClase</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
-</span><span id="__span-0-3"><span class="linenos" data-linenos="3 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">MiClase</span><span class="p">(){</span><span class="w"> </span><span class="c1">//constructor</span>
-</span><span id="__span-0-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">10</span><span class="p">;</span><span class="w"> </span><span class="c1">// Inicializo a 10</span>
-</span><span id="__span-0-5"><span class="linenos" data-linenos="5 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-0-6"><span class="linenos" data-linenos="6 "></span><span class="p">}</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Ordenador</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Ordenador</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ramGB</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">modelo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"Falta el modelo"</span><span class="p">);</span>
+</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">ramGB</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"La RAM debe ser positiva"</span><span class="p">);</span>
+</span><span id="__span-0-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-0-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">strip</span><span class="p">();</span>
+</span><span id="__span-0-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">ramGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-0-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-15"><span class="linenos" data-linenos="15 "></span>
+</span><span id="__span-0-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">getModelo</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-17"><span class="linenos" data-linenos="17 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+</span><span id="__span-0-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-19"><span class="linenos" data-linenos="19 "></span>
+</span><span id="__span-0-20"><span class="linenos" data-linenos="20 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getRamGB</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-21"><span class="linenos" data-linenos="21 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-0-22"><span class="linenos" data-linenos="22 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-23"><span class="linenos" data-linenos="23 "></span><span class="p">}</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
 <div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">App</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-3"><span class="linenos" data-linenos="3 "></span><span class="w">        </span><span class="n">MiClase</span><span class="w"> </span><span class="n">obj1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MiClase</span><span class="p">();</span>
-</span><span id="__span-1-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="n">MiClase</span><span class="w"> </span><span class="n">obj2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MiClase</span><span class="p">();</span>
-</span><span id="__span-1-5"><span class="linenos" data-linenos="5 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">obj1</span><span class="p">.</span><span class="na">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">obj2</span><span class="p">.</span><span class="na">x</span><span class="p">);</span><span class="w"> </span><span class="c1">//Da 10, 10</span>
-</span><span id="__span-1-6"><span class="linenos" data-linenos="6 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-1-7"><span class="linenos" data-linenos="7 "></span><span class="p">}</span>
+</span><span id="__span-1-3"><span class="linenos" data-linenos="3 "></span><span class="w">        </span><span class="n">Ordenador</span><span class="w"> </span><span class="n">aula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">(</span><span class="s">"Aula 01"</span><span class="p">,</span><span class="w"> </span><span class="mi">16</span><span class="p">);</span>
+</span><span id="__span-1-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="n">Ordenador</span><span class="w"> </span><span class="n">profesor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">(</span><span class="s">"Docente"</span><span class="p">,</span><span class="w"> </span><span class="mi">32</span><span class="p">);</span>
+</span><span id="__span-1-5"><span class="linenos" data-linenos="5 "></span>
+</span><span id="__span-1-6"><span class="linenos" data-linenos="6 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">aula</span><span class="p">.</span><span class="na">getModelo</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">aula</span><span class="p">.</span><span class="na">getRamGB</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" GB"</span><span class="p">);</span>
+</span><span id="__span-1-7"><span class="linenos" data-linenos="7 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">profesor</span><span class="p">.</span><span class="na">getModelo</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">profesor</span><span class="p">.</span><span class="na">getRamGB</span><span class="p">()</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" GB"</span><span class="p">);</span>
+</span><span id="__span-1-8"><span class="linenos" data-linenos="8 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-9"><span class="linenos" data-linenos="9 "></span><span class="p">}</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<h2 id="sobrecarga-del-constructor">Sobrecarga del constructor<a class="headerlink" href="#sobrecarga-del-constructor" title="Permanent link">¶</a></h2>
-<p>En el ejemplo anterior, se utilizó un constructor sin parámetros. Aunque esto está bien para algunas situaciones, la mayoría de las veces necesitará un constructor que acepte uno o más parámetros. Los parámetros se agregan a un constructor de la misma manera que se agregan a un método: simplemente declararlos dentro del paréntesis después del nombre del constructor. Por ejemplo, aquí, <code>MiClase</code> tiene un constructor parametrizado:</p>
-<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">MiClase.java</label><label for="__tabbed_2_2">App.java</label></div>
+<p><strong>Salida</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span>Aula 01 = 16 GB
+</span><span id="__span-2-2"><span class="linenos" data-linenos="2 "></span>Docente = 32 GB
+</span></code></pre></div>
+<h3 id="que-ocurre-al-ejecutar-ordenador-aula-new-ordenadoraula-01-16">¿Qué ocurre al ejecutar <code>Ordenador aula = new Ordenador("Aula 01", 16);</code>?<a class="headerlink" href="#que-ocurre-al-ejecutar-ordenador-aula-new-ordenadoraula-01-16" title="Permanent link">¶</a></h3>
+<ol>
+<li>El compilador identifica el constructor que acepta un <code>String</code> y un <code>int</code>.</li>
+<li>Al ejecutar <code>new</code>, Java reserva espacio para el objeto. Sus atributos reciben inicialmente los valores predeterminados <code>null</code> y <code>0</code>.</li>
+<li>En este ejemplo, tras inicializar la parte heredada de <code>Object</code>, el constructor comprueba los datos y asigna los valores a los atributos.</li>
+<li>Si todo termina correctamente, la expresión <code>new Ordenador(...)</code> produce una referencia al objeto que se guarda en <code>aula</code>.</li>
+</ol>
+<p>Los valores <code>"Aula 01"</code> y <code>16</code> son los <strong>argumentos</strong> de la llamada. Las variables <code>modelo</code> y <code>ramGB</code> de la declaración del constructor son sus <strong>parámetros</strong>.</p>
+<p>En <code>this.ramGB = ramGB;</code>, la parte izquierda identifica el atributo del objeto que se está inicializando. La parte derecha contiene el valor recibido como parámetro. Si escribiéramos <code>ramGB = ramGB;</code>, asignaríamos el parámetro a sí mismo y el atributo <code>final</code> quedaría sin inicializar.</p>
+<div class="admonition info">
+<p class="admonition-title">¿Qué ocurre si indicamos 0 GB?</p>
+<p>La instrucción <code>throw new IllegalArgumentException(...)</code> interrumpe la construcción y comunica el error. La variable que iba a recibir el resultado de <code>new</code> no recibe un ordenador con datos inválidos.</p>
+</div>
+<p>Los atributos son <code>private</code>. La clase <code>App</code> consulta sus valores mediante métodos públicos de lectura, también llamados <em>getters</em>. El modificador <code>final</code> impide reasignar estos atributos una vez inicializados.</p>
+<h2 id="2-diferencias-entre-un-constructor-y-un-metodo">2. Diferencias entre un constructor y un método<a class="headerlink" href="#2-diferencias-entre-un-constructor-y-un-metodo" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Característica</th>
+<th>Constructor</th>
+<th>Método</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Finalidad</td>
+<td>Inicializar una instancia</td>
+<td>Realizar una operación</td>
+</tr>
+<tr>
+<td>Nombre</td>
+<td>Coincide con el de la clase</td>
+<td>Describe la operación</td>
+</tr>
+<tr>
+<td>Tipo de retorno</td>
+<td>Se omite por completo</td>
+<td>Se declara un tipo o <code>void</code></td>
+</tr>
+<tr>
+<td>Ejemplo de declaración</td>
+<td><code>public Ordenador(String modelo, int ramGB)</code></td>
+<td><code>public int getRamGB()</code></td>
+</tr>
+<tr>
+<td>Ejemplo de uso</td>
+<td><code>new Ordenador("Aula 01", 16)</code></td>
+<td><code>aula.getRamGB()</code></td>
+</tr>
+<tr>
+<td>Herencia</td>
+<td>Los constructores no se heredan</td>
+<td>Los métodos pueden heredarse según su visibilidad</td>
+</tr>
+</tbody>
+</table>
+<p>Un constructor puede ser <code>public</code>, <code>protected</code>, <code>private</code> o tener acceso de paquete si se omite el modificador. Más adelante utilizaremos un constructor privado para controlar cómo se crea un objeto.</p>
+<div class="admonition warning">
+<p class="admonition-title">Un error que puede pasar inadvertido</p>
+<p>En una clase <code>Ordenador</code>, la declaración <code>public void Ordenador() { }</code> define un método llamado <code>Ordenador</code>. Para declarar un constructor sin parámetros se escribe <code>public Ordenador() { }</code>. La diferencia es la palabra <code>void</code>.</p>
+</div>
+<h2 id="3-constructor-por-defecto-y-constructor-sin-parametros">3. Constructor por defecto y constructor sin parámetros<a class="headerlink" href="#3-constructor-por-defecto-y-constructor-sin-parametros" title="Permanent link">¶</a></h2>
+<p>En una clase como las de estos ejemplos, el compilador proporciona un <strong>constructor por defecto</strong> únicamente cuando el programador no declara ninguno. En cuanto escribimos un constructor, Java deja de proporcionar el implícito.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="2:2"><input checked="checked" id="__tabbed_2_1" name="__tabbed_2" type="radio"><input id="__tabbed_2_2" name="__tabbed_2" type="radio"><div class="tabbed-labels"><label for="__tabbed_2_1">Equipo.java</label><label for="__tabbed_2_2">PruebaEquipo.java</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">MiClase</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-2-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
-</span><span id="__span-2-3"><span class="linenos" data-linenos="3 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">MiClase</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">i</span><span class="p">){</span><span class="w"> </span><span class="c1">//constructor parametrizado</span>
-</span><span id="__span-2-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">i</span><span class="p">;</span>
-</span><span id="__span-2-5"><span class="linenos" data-linenos="5 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-2-6"><span class="linenos" data-linenos="6 "></span><span class="p">}</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Equipo</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-3-4"><span class="linenos" data-linenos="4 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="nf">getRamGB</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-5"><span class="linenos" data-linenos="5 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-3-6"><span class="linenos" data-linenos="6 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-7"><span class="linenos" data-linenos="7 "></span><span class="p">}</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">App</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-3-3"><span class="linenos" data-linenos="3 "></span><span class="w">        </span><span class="n">MiClase</span><span class="w"> </span><span class="n">obj1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MiClase</span><span class="p">(</span><span class="mi">15</span><span class="p">);</span>
-</span><span id="__span-3-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="n">MiClase</span><span class="w"> </span><span class="n">obj2</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">MiClase</span><span class="p">(</span><span class="mi">28</span><span class="p">);</span><span class="w"> </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">obj1</span><span class="p">.</span><span class="na">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">obj2</span><span class="p">.</span><span class="na">x</span><span class="p">);</span><span class="w"> </span><span class="c1">//Da 15, 28</span>
-</span><span id="__span-3-5"><span class="linenos" data-linenos="5 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-3-6"><span class="linenos" data-linenos="6 "></span><span class="p">}</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PruebaEquipo</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-3"><span class="linenos" data-linenos="3 "></span><span class="w">        </span><span class="n">Equipo</span><span class="w"> </span><span class="n">equipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Equipo</span><span class="p">();</span>
+</span><span id="__span-4-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">equipo</span><span class="p">.</span><span class="na">getRamGB</span><span class="p">());</span><span class="w"> </span><span class="c1">// 0</span>
+</span><span id="__span-4-5"><span class="linenos" data-linenos="5 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-4-6"><span class="linenos" data-linenos="6 "></span><span class="p">}</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<p>Hay que tener en cuenta que puede haber más de un constructor para la misma clase. Al igual que ocurría con los métodos, los constructores se pueden sobrecargar. Cuando se sobrecargan los constructores (se utilizan varias posibilidades de constructor), se pueden hacer llamadas a constructores mediante la palabra clave <a href="069_This.html"><code>this</code></a> como veremos más adelante.</p>
-<h2 id="constructor-copia">Constructor copia<a class="headerlink" href="#constructor-copia" title="Permanent link">¶</a></h2>
-<p>Se puede crear un objeto a partir de otro de su misma clase escribiendo un constructor llamado constructor copia. Este constructor copia los atributos de un objeto existente al objeto que se está creando. Los constructores copia tienen un solo argumento, el cual es una referencia a un objeto de la misma clase que será desde el que queremos copiar. Por ejemplo, para una clase Fecha podemos escribir un constructor copia que permita crear objetos con los valores de otro ya existente:</p>
-<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos="1 "></span><span class="n">Fecha</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Fecha</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="mi">1</span><span class="p">,</span><span class="mi">2011</span><span class="p">);</span><span class="w"> </span><span class="c1">//se invoca al constructor con parámetros</span>
-</span><span id="__span-4-2"><span class="linenos" data-linenos="2 "></span><span class="n">Fecha</span><span class="w"> </span><span class="n">fecha1</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Fecha</span><span class="p">(</span><span class="n">fecha</span><span class="p">);</span><span class="w"> </span><span class="c1">//se invoca al constructor copia</span>
-</span><span id="__span-4-3"><span class="linenos" data-linenos="3 "></span>
-</span><span id="__span-4-4"><span class="linenos" data-linenos="4 "></span><span class="c1">//constructor copia de la clase Fecha</span>
-</span><span id="__span-4-5"><span class="linenos" data-linenos="5 "></span><span class="kd">public</span><span class="w"> </span><span class="nf">Fecha</span><span class="p">(</span><span class="kd">final</span><span class="w"> </span><span class="n">Fecha</span><span class="w"> </span><span class="n">f</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-4-6"><span class="linenos" data-linenos="6 "></span><span class="n">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">dia</span><span class="p">;</span>
-</span><span id="__span-4-7"><span class="linenos" data-linenos="7 "></span><span class="n">mes</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">mes</span><span class="p">;</span>
-</span><span id="__span-4-8"><span class="linenos" data-linenos="8 "></span><span class="n">anyo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">f</span><span class="p">.</span><span class="na">anyo</span><span class="p">;</span>
-</span><span id="__span-4-9"><span class="linenos" data-linenos="9 "></span><span class="p">}</span>
+<p>El valor <code>0</code> procede de la inicialización automática de los atributos de tipo <code>int</code>. Si añadimos a <code>Equipo</code> el constructor <code>public Equipo() { ramGB = 8; }</code>, la misma llamada mostrará <code>8</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Constructores declarados en <code>Equipo</code></th>
+<th>¿Se admite <code>new Equipo()</code>?</th>
+<th>¿Se admite <code>new Equipo(16)</code>?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Ninguno</td>
+<td>Sí, mediante el constructor implícito</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Solo <code>public Equipo()</code></td>
+<td>Sí, mediante el constructor escrito por nosotros</td>
+<td>No</td>
+</tr>
+<tr>
+<td>Solo <code>public Equipo(int ramGB)</code></td>
+<td>No</td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>Ambos</td>
+<td>Sí</td>
+<td>Sí</td>
+</tr>
+</tbody>
+</table>
+<h2 id="4-sobrecarga-y-encadenamiento-de-constructores">4. Sobrecarga y encadenamiento de constructores<a class="headerlink" href="#4-sobrecarga-y-encadenamiento-de-constructores" title="Permanent link">¶</a></h2>
+<p>La <strong>sobrecarga</strong> permite crear objetos de una misma clase con distintas listas de parámetros. La firma de un constructor, en estos ejemplos, combina el nombre de la clase con los tipos de los parámetros en su orden de aparición.</p>
+<ul>
+<li><code>Punto()</code> y <code>Punto(int, int)</code> se distinguen por el número de parámetros.</li>
+<li><code>Punto(int, int)</code> y <code>Punto(double, double)</code> se distinguen por los tipos.</li>
+<li><code>Punto(int x, int y)</code> y <code>Punto(int fila, int columna)</code> tienen la misma firma. Declarar ambos en una clase provocaría un error de compilación.</li>
+</ul>
+<h3 id="ejemplo-crear-un-punto-de-tres-maneras">Ejemplo · Crear un punto de tres maneras<a class="headerlink" href="#ejemplo-crear-un-punto-de-tres-maneras" title="Permanent link">¶</a></h3>
+<div class="tabbed-set tabbed-alternate" data-tabs="3:2"><input checked="checked" id="__tabbed_3_1" name="__tabbed_3" type="radio"><input id="__tabbed_3_2" name="__tabbed_3" type="radio"><div class="tabbed-labels"><label for="__tabbed_3_1">Punto.java</label><label for="__tabbed_3_2">PruebaPunto.java</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Punto</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</span><span id="__span-5-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+</span><span id="__span-5-4"><span class="linenos" data-linenos=" 4 "></span>
+</span><span id="__span-5-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Punto</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span><span class="w"> </span><span class="mi">0</span><span class="p">);</span>
+</span><span id="__span-5-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-5-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Punto</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">x</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">y</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">x</span><span class="p">;</span>
+</span><span id="__span-5-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">y</span><span class="p">;</span>
+</span><span id="__span-5-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-5-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Punto</span><span class="p">(</span><span class="n">Punto</span><span class="w"> </span><span class="n">origen</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="n">origen</span><span class="p">.</span><span class="na">x</span><span class="p">,</span><span class="w"> </span><span class="n">origen</span><span class="p">.</span><span class="na">y</span><span class="p">);</span>
+</span><span id="__span-5-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-17"><span class="linenos" data-linenos="17 "></span>
+</span><span id="__span-5-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">mover</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">dx</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">dy</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-19"><span class="linenos" data-linenos="19 "></span><span class="w">        </span><span class="n">x</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dx</span><span class="p">;</span>
+</span><span id="__span-5-20"><span class="linenos" data-linenos="20 "></span><span class="w">        </span><span class="n">y</span><span class="w"> </span><span class="o">+=</span><span class="w"> </span><span class="n">dy</span><span class="p">;</span>
+</span><span id="__span-5-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-22"><span class="linenos" data-linenos="22 "></span>
+</span><span id="__span-5-23"><span class="linenos" data-linenos="23 "></span><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-5-24"><span class="linenos" data-linenos="24 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-25"><span class="linenos" data-linenos="25 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="s">"("</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">")"</span><span class="p">;</span>
+</span><span id="__span-5-26"><span class="linenos" data-linenos="26 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-5-27"><span class="linenos" data-linenos="27 "></span><span class="p">}</span>
 </span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PruebaPunto</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">        </span><span class="n">Punto</span><span class="w"> </span><span class="n">centro</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Punto</span><span class="p">();</span>
+</span><span id="__span-6-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="n">Punto</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Punto</span><span class="p">(</span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+</span><span id="__span-6-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">        </span><span class="n">Punto</span><span class="w"> </span><span class="n">otraReferencia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">original</span><span class="p">;</span>
+</span><span id="__span-6-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="n">Punto</span><span class="w"> </span><span class="n">copia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Punto</span><span class="p">(</span><span class="n">original</span><span class="p">);</span>
+</span><span id="__span-6-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-6-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="n">otraReferencia</span><span class="p">.</span><span class="na">mover</span><span class="p">(</span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-6-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-6-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Centro = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">centro</span><span class="p">);</span>
+</span><span id="__span-6-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Original = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">original</span><span class="p">);</span>
+</span><span id="__span-6-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Otra referencia = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">otraReferencia</span><span class="p">);</span>
+</span><span id="__span-6-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Copia = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">copia</span><span class="p">);</span>
+</span><span id="__span-6-14"><span class="linenos" data-linenos="14 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">original</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">otraReferencia</span><span class="p">);</span>
+</span><span id="__span-6-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">original</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">copia</span><span class="p">);</span>
+</span><span id="__span-6-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-6-17"><span class="linenos" data-linenos="17 "></span><span class="p">}</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Salida</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos="1 "></span>Centro = (0, 0)
+</span><span id="__span-7-2"><span class="linenos" data-linenos="2 "></span>Original = (5, 6)
+</span><span id="__span-7-3"><span class="linenos" data-linenos="3 "></span>Otra referencia = (5, 6)
+</span><span id="__span-7-4"><span class="linenos" data-linenos="4 "></span>Copia = (3, 5)
+</span><span id="__span-7-5"><span class="linenos" data-linenos="5 "></span>true
+</span><span id="__span-7-6"><span class="linenos" data-linenos="6 "></span>false
+</span></code></pre></div>
+<h3 id="dos-usos-de-this">Dos usos de this<a class="headerlink" href="#dos-usos-de-this" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Función</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>this.x = x;</code></td>
+<td>Asigna el valor del parámetro al atributo del objeto actual</td>
+</tr>
+<tr>
+<td><code>this(0, 0);</code></td>
+<td>Delega la inicialización en otro constructor de la misma clase</td>
+</tr>
+</tbody>
+</table>
+<p>La llamada <code>new Punto()</code> crea un único objeto. El constructor sin parámetros delega en <code>Punto(int, int)</code> para inicializarlo. Así, las asignaciones se escriben una sola vez. En Java 21, la llamada <code>this(...)</code> debe ser la primera instrucción del constructor. La cadena de llamadas nunca puede formar un ciclo.</p>
+<p>Más información en <a href="069_This.html">La palabra clave this</a>.</p>
+<h2 id="5-constructor-de-copia">5. Constructor de copia<a class="headerlink" href="#5-constructor-de-copia" title="Permanent link">¶</a></h2>
+<p>Un <strong>constructor de copia</strong> recibe una referencia a un objeto de la misma clase y utiliza sus datos para inicializar uno nuevo. El programador decide qué atributos se copian y cómo. En el ejemplo anterior lo hemos declarado como <code>public Punto(Punto origen)</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Instrucción</th>
+<th>¿Crea un objeto nuevo?</th>
+<th>Efecto al mover el original</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>Punto otraReferencia = original;</code></td>
+<td>No</td>
+<td>El cambio se observa desde ambas variables</td>
+</tr>
+<tr>
+<td><code>Punto copia = new Punto(original);</code></td>
+<td>Sí</td>
+<td>La copia conserva sus coordenadas</td>
+</tr>
+</tbody>
+</table>
+<p>El constructor puede leer <code>origen.x</code> y <code>origen.y</code> aunque sean privados porque el acceso se realiza desde el código de la propia clase <code>Punto</code>. Desde <code>PruebaPunto</code> ese acceso directo sería incorrecto.</p>
+<h3 id="que-ocurre-si-un-atributo-es-un-array">¿Qué ocurre si un atributo es un array?<a class="headerlink" href="#que-ocurre-si-un-atributo-es-un-array" title="Permanent link">¶</a></h3>
+<p>Si copiamos directamente la referencia de un array, ambos objetos compartirán sus elementos. En este ejemplo queremos que cada boletín conserve sus propias notas.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="4:2"><input checked="checked" id="__tabbed_4_1" name="__tabbed_4" type="radio"><input id="__tabbed_4_2" name="__tabbed_4" type="radio"><div class="tabbed-labels"><label for="__tabbed_4_1">Boletin.java</label><label for="__tabbed_4_2">PruebaBoletin.java</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><span class="linenos" data-linenos=" 1 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Arrays</span><span class="p">;</span>
+</span><span id="__span-8-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-8-3"><span class="linenos" data-linenos=" 3 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Boletin</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">notas</span><span class="p">;</span>
+</span><span id="__span-8-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-8-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Boletin</span><span class="p">(</span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">notas</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">copyOf</span><span class="p">(</span><span class="n">notas</span><span class="p">,</span><span class="w"> </span><span class="n">notas</span><span class="p">.</span><span class="na">length</span><span class="p">);</span>
+</span><span id="__span-8-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-8-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-8-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Boletin</span><span class="p">(</span><span class="n">Boletin</span><span class="w"> </span><span class="n">origen</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="k">this</span><span class="p">(</span><span class="n">origen</span><span class="p">.</span><span class="na">notas</span><span class="p">);</span>
+</span><span id="__span-8-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-8-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-8-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cambiarNota</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">indice</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">nota</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="n">notas</span><span class="o">[</span><span class="n">indice</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nota</span><span class="p">;</span>
+</span><span id="__span-8-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-8-17"><span class="linenos" data-linenos="17 "></span>
+</span><span id="__span-8-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-8-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-8-20"><span class="linenos" data-linenos="20 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Arrays</span><span class="p">.</span><span class="na">toString</span><span class="p">(</span><span class="n">notas</span><span class="p">);</span>
+</span><span id="__span-8-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-8-22"><span class="linenos" data-linenos="22 "></span><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-9-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PruebaBoletin</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">6</span><span class="p">,</span><span class="w"> </span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">7</span><span class="p">};</span>
+</span><span id="__span-9-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="n">Boletin</span><span class="w"> </span><span class="n">original</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Boletin</span><span class="p">(</span><span class="n">notas</span><span class="p">);</span>
+</span><span id="__span-9-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">        </span><span class="n">Boletin</span><span class="w"> </span><span class="n">copia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Boletin</span><span class="p">(</span><span class="n">original</span><span class="p">);</span>
+</span><span id="__span-9-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-9-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="n">notas</span><span class="o">[</span><span class="mi">0</span><span class="o">]</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span>
+</span><span id="__span-9-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="n">copia</span><span class="p">.</span><span class="na">cambiarNota</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span><span id="__span-9-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-9-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">original</span><span class="p">);</span><span class="w"> </span><span class="c1">// [6, 8, 7]</span>
+</span><span id="__span-9-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">copia</span><span class="p">);</span><span class="w">    </span><span class="c1">// [6, 10, 7]</span>
+</span><span id="__span-9-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-9-13"><span class="linenos" data-linenos="13 "></span><span class="p">}</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><code>final</code> impide sustituir la referencia almacenada en <code>notas</code>, pero permite modificar las posiciones del array. La independencia entre los dos boletines se consigue con <code>Arrays.copyOf</code>. En un array de objetos también habría que decidir si interesa copiar los objetos de su interior.</p>
+<h2 id="6-el-patron-de-diseno-builder-en-java">6. El patrón de diseño Builder en Java<a class="headerlink" href="#6-el-patron-de-diseno-builder-en-java" title="Permanent link">¶</a></h2>
+<p>Supongamos que ahora el inventario debe registrar también la capacidad del disco y si el ordenador tiene wifi. Un constructor con cuatro parámetros permitiría escribir <code>new Ordenador("Aula 01", 16, 512, true)</code>. Para interpretar los dos números y el booleano necesitamos recordar la posición de cada dato.</p>
+<p>El <strong>patrón Builder</strong> es un patrón de creación que permite configurar un objeto paso a paso. En esta variante de Java, una clase auxiliar llamada <code>Builder</code> recoge las opciones y un método <code>build()</code> crea el objeto final.</p>
+<h3 id="que-vera-quien-utilice-la-clase">Qué verá quien utilice la clase<a class="headerlink" href="#que-vera-quien-utilice-la-clase" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><span class="linenos" data-linenos="1 "></span><span class="n">Ordenador</span><span class="w"> </span><span class="n">equipo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="s">"Aula 01"</span><span class="p">)</span>
+</span><span id="__span-10-2"><span class="linenos" data-linenos="2 "></span><span class="w">        </span><span class="p">.</span><span class="na">ramGB</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+</span><span id="__span-10-3"><span class="linenos" data-linenos="3 "></span><span class="w">        </span><span class="p">.</span><span class="na">discoGB</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span>
+</span><span id="__span-10-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="p">.</span><span class="na">wifi</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+</span><span id="__span-10-5"><span class="linenos" data-linenos="5 "></span><span class="w">        </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
+<p>El nombre de cada método identifica qué se está configurando. Podemos omitir las opciones cuyos valores predeterminados nos sirvan.</p>
+<table>
+<thead>
+<tr>
+<th>Dato</th>
+<th>¿Es obligatorio indicarlo?</th>
+<th>Valor si se omite</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Modelo</td>
+<td>Sí, se pasa al crear el <code>Builder</code></td>
+<td>Se exige un texto con contenido</td>
+</tr>
+<tr>
+<td>Memoria RAM</td>
+<td>No</td>
+<td>8 GB</td>
+</tr>
+<tr>
+<td>Disco</td>
+<td>No</td>
+<td>256 GB</td>
+</tr>
+<tr>
+<td>Wifi</td>
+<td>No</td>
+<td>Desactivado</td>
+</tr>
+</tbody>
+</table>
+<h3 id="implementacion-completa">Implementación completa<a class="headerlink" href="#implementacion-completa" title="Permanent link">¶</a></h3>
+<p>Esta es una segunda versión de <code>Ordenador</code>. Utiliza un proyecto independiente o sustituye los dos archivos del primer ejemplo. El código utiliza únicamente Java.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="5:2"><input checked="checked" id="__tabbed_5_1" name="__tabbed_5" type="radio"><input id="__tabbed_5_2" name="__tabbed_5" type="radio"><div class="tabbed-labels"><label for="__tabbed_5_1">Ordenador.java</label><label for="__tabbed_5_2">App.java</label></div>
+<div class="tabbed-content">
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-11-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Ordenador</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+</span><span id="__span-11-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-11-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">discoGB</span><span class="p">;</span>
+</span><span id="__span-11-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">wifi</span><span class="p">;</span>
+</span><span id="__span-11-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-11-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="nf">Ordenador</span><span class="p">(</span><span class="n">Builder</span><span class="w"> </span><span class="n">builder</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">builder</span><span class="p">.</span><span class="na">ramGB</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">discoGB</span><span class="w"> </span><span class="o">&lt;=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">            </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span>
+</span><span id="__span-11-10"><span class="linenos" data-linenos="10 "></span><span class="w">                    </span><span class="s">"La RAM y el disco deben ser positivos"</span><span class="p">);</span>
+</span><span id="__span-11-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-11-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">modelo</span><span class="p">;</span>
+</span><span id="__span-11-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">ramGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">ramGB</span><span class="p">;</span>
+</span><span id="__span-11-14"><span class="linenos" data-linenos="14 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">discoGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">discoGB</span><span class="p">;</span>
+</span><span id="__span-11-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">wifi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">builder</span><span class="p">.</span><span class="na">wifi</span><span class="p">;</span>
+</span><span id="__span-11-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-17"><span class="linenos" data-linenos="17 "></span>
+</span><span id="__span-11-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Builder</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-19"><span class="linenos" data-linenos="19 "></span><span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">;</span>
+</span><span id="__span-11-20"><span class="linenos" data-linenos="20 "></span><span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">ramGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">8</span><span class="p">;</span>
+</span><span id="__span-11-21"><span class="linenos" data-linenos="21 "></span><span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">discoGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">256</span><span class="p">;</span>
+</span><span id="__span-11-22"><span class="linenos" data-linenos="22 "></span><span class="w">        </span><span class="kd">private</span><span class="w"> </span><span class="kt">boolean</span><span class="w"> </span><span class="n">wifi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">false</span><span class="p">;</span>
+</span><span id="__span-11-23"><span class="linenos" data-linenos="23 "></span>
+</span><span id="__span-11-24"><span class="linenos" data-linenos="24 "></span><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="nf">Builder</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">modelo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-25"><span class="linenos" data-linenos="25 "></span><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">modelo</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">isBlank</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-26"><span class="linenos" data-linenos="26 "></span><span class="w">                </span><span class="k">throw</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">IllegalArgumentException</span><span class="p">(</span><span class="s">"Falta el modelo"</span><span class="p">);</span>
+</span><span id="__span-11-27"><span class="linenos" data-linenos="27 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-11-28"><span class="linenos" data-linenos="28 "></span><span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">modelo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">modelo</span><span class="p">.</span><span class="na">strip</span><span class="p">();</span>
+</span><span id="__span-11-29"><span class="linenos" data-linenos="29 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-11-30"><span class="linenos" data-linenos="30 "></span>
+</span><span id="__span-11-31"><span class="linenos" data-linenos="31 "></span><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="n">Builder</span><span class="w"> </span><span class="nf">ramGB</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">ramGB</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-32"><span class="linenos" data-linenos="32 "></span><span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">ramGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ramGB</span><span class="p">;</span>
+</span><span id="__span-11-33"><span class="linenos" data-linenos="33 "></span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">;</span>
+</span><span id="__span-11-34"><span class="linenos" data-linenos="34 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-11-35"><span class="linenos" data-linenos="35 "></span>
+</span><span id="__span-11-36"><span class="linenos" data-linenos="36 "></span><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="n">Builder</span><span class="w"> </span><span class="nf">discoGB</span><span class="p">(</span><span class="kt">int</span><span class="w"> </span><span class="n">discoGB</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-37"><span class="linenos" data-linenos="37 "></span><span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">discoGB</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">discoGB</span><span class="p">;</span>
+</span><span id="__span-11-38"><span class="linenos" data-linenos="38 "></span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">;</span>
+</span><span id="__span-11-39"><span class="linenos" data-linenos="39 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-11-40"><span class="linenos" data-linenos="40 "></span>
+</span><span id="__span-11-41"><span class="linenos" data-linenos="41 "></span><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="n">Builder</span><span class="w"> </span><span class="nf">wifi</span><span class="p">(</span><span class="kt">boolean</span><span class="w"> </span><span class="n">wifi</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-42"><span class="linenos" data-linenos="42 "></span><span class="w">            </span><span class="k">this</span><span class="p">.</span><span class="na">wifi</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">wifi</span><span class="p">;</span>
+</span><span id="__span-11-43"><span class="linenos" data-linenos="43 "></span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">;</span>
+</span><span id="__span-11-44"><span class="linenos" data-linenos="44 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-11-45"><span class="linenos" data-linenos="45 "></span>
+</span><span id="__span-11-46"><span class="linenos" data-linenos="46 "></span><span class="w">        </span><span class="kd">public</span><span class="w"> </span><span class="n">Ordenador</span><span class="w"> </span><span class="nf">build</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-47"><span class="linenos" data-linenos="47 "></span><span class="w">            </span><span class="k">return</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">(</span><span class="k">this</span><span class="p">);</span>
+</span><span id="__span-11-48"><span class="linenos" data-linenos="48 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-11-49"><span class="linenos" data-linenos="49 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-50"><span class="linenos" data-linenos="50 "></span>
+</span><span id="__span-11-51"><span class="linenos" data-linenos="51 "></span><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-11-52"><span class="linenos" data-linenos="52 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="nf">toString</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-11-53"><span class="linenos" data-linenos="53 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">modelo</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" | RAM "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">ramGB</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" GB | Disco "</span>
+</span><span id="__span-11-54"><span class="linenos" data-linenos="54 "></span><span class="w">                </span><span class="o">+</span><span class="w"> </span><span class="n">discoGB</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" GB | Wifi "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="p">(</span><span class="n">wifi</span><span class="w"> </span><span class="o">?</span><span class="w"> </span><span class="s">"sí"</span><span class="w"> </span><span class="p">:</span><span class="w"> </span><span class="s">"no"</span><span class="p">);</span>
+</span><span id="__span-11-55"><span class="linenos" data-linenos="55 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-11-56"><span class="linenos" data-linenos="56 "></span><span class="p">}</span>
+</span></code></pre></div>
+</div>
+<div class="tabbed-block">
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">App</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-12-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">        </span><span class="n">Ordenador</span><span class="w"> </span><span class="n">basico</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="s">"Biblioteca"</span><span class="p">)</span>
+</span><span id="__span-12-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-12-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-12-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="n">Ordenador</span><span class="w"> </span><span class="n">aula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="s">"Aula 01"</span><span class="p">)</span>
+</span><span id="__span-12-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">                </span><span class="p">.</span><span class="na">ramGB</span><span class="p">(</span><span class="mi">16</span><span class="p">)</span>
+</span><span id="__span-12-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">                </span><span class="p">.</span><span class="na">discoGB</span><span class="p">(</span><span class="mi">512</span><span class="p">)</span>
+</span><span id="__span-12-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">                </span><span class="p">.</span><span class="na">wifi</span><span class="p">(</span><span class="kc">true</span><span class="p">)</span>
+</span><span id="__span-12-10"><span class="linenos" data-linenos="10 "></span><span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-12-11"><span class="linenos" data-linenos="11 "></span>
+</span><span id="__span-12-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="n">Ordenador</span><span class="w"> </span><span class="n">profesor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="s">"Docente"</span><span class="p">)</span>
+</span><span id="__span-12-13"><span class="linenos" data-linenos="13 "></span><span class="w">                </span><span class="p">.</span><span class="na">ramGB</span><span class="p">(</span><span class="mi">32</span><span class="p">)</span>
+</span><span id="__span-12-14"><span class="linenos" data-linenos="14 "></span><span class="w">                </span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span><span id="__span-12-15"><span class="linenos" data-linenos="15 "></span>
+</span><span id="__span-12-16"><span class="linenos" data-linenos="16 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">basico</span><span class="p">);</span>
+</span><span id="__span-12-17"><span class="linenos" data-linenos="17 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">aula</span><span class="p">);</span>
+</span><span id="__span-12-18"><span class="linenos" data-linenos="18 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">profesor</span><span class="p">);</span>
+</span><span id="__span-12-19"><span class="linenos" data-linenos="19 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-12-20"><span class="linenos" data-linenos="20 "></span><span class="p">}</span>
+</span></code></pre></div>
+</div>
+</div>
+</div>
+<p><strong>Salida</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-13-1"><span class="linenos" data-linenos="1 "></span>Biblioteca | RAM 8 GB | Disco 256 GB | Wifi no
+</span><span id="__span-13-2"><span class="linenos" data-linenos="2 "></span>Aula 01 | RAM 16 GB | Disco 512 GB | Wifi sí
+</span><span id="__span-13-3"><span class="linenos" data-linenos="3 "></span>Docente | RAM 32 GB | Disco 256 GB | Wifi no
+</span></code></pre></div>
+<h3 id="como-funciona-el-encadenamiento">Cómo funciona el encadenamiento<a class="headerlink" href="#como-funciona-el-encadenamiento" title="Permanent link">¶</a></h3>
+<p>La siguiente versión crea el mismo ordenador del aula con una instrucción por paso. Puedes probarla dentro de <code>main</code> en lugar de la declaración de <code>aula</code>.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><span class="linenos" data-linenos="1 "></span><span class="n">Ordenador</span><span class="p">.</span><span class="na">Builder</span><span class="w"> </span><span class="n">configuracion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Ordenador</span><span class="p">.</span><span class="na">Builder</span><span class="p">(</span><span class="s">"Aula 01"</span><span class="p">);</span>
+</span><span id="__span-14-2"><span class="linenos" data-linenos="2 "></span><span class="n">configuracion</span><span class="p">.</span><span class="na">ramGB</span><span class="p">(</span><span class="mi">16</span><span class="p">);</span>
+</span><span id="__span-14-3"><span class="linenos" data-linenos="3 "></span><span class="n">configuracion</span><span class="p">.</span><span class="na">discoGB</span><span class="p">(</span><span class="mi">512</span><span class="p">);</span>
+</span><span id="__span-14-4"><span class="linenos" data-linenos="4 "></span><span class="n">configuracion</span><span class="p">.</span><span class="na">wifi</span><span class="p">(</span><span class="kc">true</span><span class="p">);</span>
+</span><span id="__span-14-5"><span class="linenos" data-linenos="5 "></span><span class="n">Ordenador</span><span class="w"> </span><span class="n">aula</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">configuracion</span><span class="p">.</span><span class="na">build</span><span class="p">();</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Paso</th>
+<th>Operación</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>new Ordenador.Builder("Aula 01")</code></td>
+<td>Crea el configurador con el modelo y los valores iniciales</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>ramGB(16)</code></td>
+<td>Cambia la RAM y devuelve el mismo configurador</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>discoGB(512)</code></td>
+<td>Cambia la capacidad del disco y devuelve el mismo configurador</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>wifi(true)</code></td>
+<td>Activa el wifi y devuelve el mismo configurador</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>build()</code></td>
+<td>Llama al constructor privado, que valida los datos y crea el ordenador</td>
+</tr>
+</tbody>
+</table>
+<p><strong>¿Por qué se declara <code>static</code> la clase anidada?</strong> Permite crear <code>new Ordenador.Builder(...)</code> antes de disponer de un objeto <code>Ordenador</code>. Cada configurador tiene sus propios atributos de instancia.</p>
+<p><strong>¿Qué significa <code>return this;</code>?</strong> Dentro de <code>ramGB</code>, <code>this</code> se refiere al objeto <code>Builder</code> actual. Al devolverlo, podemos invocar el siguiente método sobre ese mismo objeto. En cambio, <code>build()</code> devuelve un <code>Ordenador</code>.</p>
+<p><strong>¿Por qué es privado el constructor de <code>Ordenador</code>?</strong> Así, el código de <code>App</code> utiliza el configurador para crear equipos. La clase anidada sí puede invocar el constructor privado. El ordenador resultante es inmutable en este diseño porque sus atributos son privados y finales, y solo contienen primitivos y un <code>String</code>.</p>
+<div class="admonition tip">
+<p class="admonition-title">Prueba de validación</p>
+<p>Sustituye <code>.ramGB(16)</code> por <code>.ramGB(0)</code>. La llamada a <code>ramGB</code> guarda el valor en el configurador. Al ejecutar <code>build()</code>, el constructor de <code>Ordenador</code> detecta el error y lanza una <code>IllegalArgumentException</code>. Un modelo vacío, en cambio, se rechaza al crear el propio <code>Builder</code>.</p>
+</div>
+<h3 id="cuando-elegir-cada-opcion">Cuándo elegir cada opción<a class="headerlink" href="#cuando-elegir-cada-opcion" title="Permanent link">¶</a></h3>
+<table>
+<thead>
+<tr>
+<th>Situación</th>
+<th>Opción</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Hay pocos datos obligatorios y fáciles de identificar</td>
+<td>Constructor con parámetros</td>
+<td><code>new Punto(3, 5)</code></td>
+</tr>
+<tr>
+<td>Hay unas pocas formas habituales de inicializar el objeto</td>
+<td>Sobrecarga con <code>this(...)</code></td>
+<td><code>new Punto()</code> y <code>new Punto(3, 5)</code></td>
+</tr>
+<tr>
+<td>Se necesita una instancia independiente a partir de otra</td>
+<td>Constructor de copia</td>
+<td><code>new Punto(original)</code></td>
+</tr>
+<tr>
+<td>Hay varias opciones con valores predeterminados o parámetros fáciles de confundir</td>
+<td>Builder</td>
+<td><code>new Ordenador.Builder("Aula").ramGB(16).build()</code></td>
+</tr>
+</tbody>
+</table>
+<p>Builder requiere escribir y mantener una clase auxiliar. Para dos coordenadas, un constructor resulta más sencillo. En el inventario, el configurador permite indicar solo las opciones que cambian y leer el significado de cada valor en la propia llamada.</p>
 <h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">¶</a></h2>
 <ul>
 <li>
