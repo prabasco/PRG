@@ -1,0 +1,3230 @@
+<!DOCTYPE html><html lang="es" class="no-js"><head>
+    
+      <meta charset="utf-8">
+      <meta name="viewport" content="width=device-width,initial-scale=1">
+      
+      
+      
+        <link rel="canonical" href="https://prabasco.github.io/PRG/ut/ut06/0614_Fechas.html">
+      
+      
+        <link rel="prev" href="0613_Arrays.html">
+      
+      
+      
+        
+      
+      
+      <link rel="icon" href="../../img/favicon.ico">
+      <meta name="generator" content="mkdocs-1.6.1, mkdocs-material-9.7.7">
+    
+    
+      
+        <title>6.14. Fechas en Java - Programación</title>
+      
+    
+    
+      <link rel="stylesheet" href="../../assets/stylesheets/main.ec1eaa64.min.css">
+      
+        
+        <link rel="stylesheet" href="../../assets/stylesheets/palette.ab4e12ef.min.css">
+      
+      
+
+
+    
+    
+      
+    
+    
+      
+        
+        
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Roboto:300,300i,400,400i,700,700i%7CRoboto+Mono:400,400i,700,700i&amp;display=fallback">
+        <style>:root{--md-text-font:"Roboto";--md-code-font:"Roboto Mono"}</style>
+      
+    
+    
+      <link rel="stylesheet" href="../../css/extra_index.css">
+    
+      <link rel="stylesheet" href="../../css/extra_pd.css">
+    
+      <link rel="stylesheet" href="../../css/extra_tablasresumen.css">
+    
+    <script>__md_scope=new URL("../..",location),__md_hash=e=>[...e].reduce(((e,_)=>(e<<5)-e+_.charCodeAt(0)),0),__md_get=(e,_=localStorage,t=__md_scope)=>JSON.parse(_.getItem(t.pathname+"."+e)),__md_set=(e,_,t=localStorage,a=__md_scope)=>{try{t.setItem(a.pathname+"."+e,JSON.stringify(_))}catch(e){}}</script>
+    
+      
+
+    
+    
+  <link href="../../assets/stylesheets/glightbox.min.css" rel="stylesheet"><script src="../../assets/javascripts/glightbox.min.js"></script><style id="glightbox-style">
+            html.glightbox-open { overflow: initial; height: 100%; }
+            .gslide-title { margin-top: 0px; user-select: text; }
+            .gslide-desc { color: #666; user-select: text; }
+            .gslide-image img { background: white; }
+            .gscrollbar-fixer { padding-right: 15px; }
+            .gdesc-inner { font-size: 0.75rem; }
+            body[data-md-color-scheme="slate"] .gdesc-inner { background: var(--md-default-bg-color); }
+            body[data-md-color-scheme="slate"] .gslide-title { color: var(--md-default-fg-color); }
+            body[data-md-color-scheme="slate"] .gslide-desc { color: var(--md-default-fg-color); }
+        </style></head>
+  
+  
+    
+    
+      
+    
+    
+    
+    
+    <body dir="ltr" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="blue">
+  
+    
+    <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
+    <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
+    <label class="md-overlay" for="__drawer"></label>
+    <div data-md-component="skip">
+      
+        
+        <a href="#fechas-y-horas-en-java" class="md-skip">
+          Saltar a contenido
+        </a>
+      
+    </div>
+    <div data-md-component="announce">
+      
+    </div>
+    
+    
+      
+
+  
+
+<header class="md-header md-header--shadow" data-md-component="header">
+  <nav class="md-header__inner md-grid" aria-label="Cabecera">
+    <a href="../../index.html" title="Programación" class="md-header__button md-logo" aria-label="Programación" data-md-component="logo">
+      
+  <img src="../../img/logofp.png" alt="logo">
+
+    </a>
+    <label class="md-header__button md-icon" for="__drawer">
+      
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M3 6h18v2H3zm0 5h18v2H3zm0 5h18v2H3z"></path></svg>
+    </label>
+    <div class="md-header__title" data-md-component="header-title">
+      <div class="md-header__ellipsis">
+        <div class="md-header__topic">
+          <span class="md-ellipsis">
+            Programación
+          </span>
+        </div>
+        <div class="md-header__topic" data-md-component="header-topic">
+          <span class="md-ellipsis">
+            
+              6.14. Fechas en Java
+            
+          </span>
+        </div>
+      </div>
+    </div>
+    
+      
+        <form class="md-header__option" data-md-component="palette">
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="default" data-md-color-primary="deep-orange" data-md-color-accent="blue" aria-label="Cambiar a modo oscuro" type="radio" name="__palette" id="__palette_0">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo oscuro" for="__palette_1" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="m17.75 4.09-2.53 1.94.91 3.06-2.63-1.81-2.63 1.81.91-3.06-2.53-1.94L12.44 4l1.06-3 1.06 3zm3.5 6.91-1.64 1.25.59 1.98-1.7-1.17-1.7 1.17.59-1.98L15.75 11l2.06-.05L18.5 9l.69 1.95zm-2.28 4.95c.83-.08 1.72 1.1 1.19 1.85-.32.45-.66.87-1.08 1.27C15.17 23 8.84 23 4.94 19.07c-3.91-3.9-3.91-10.24 0-14.14.4-.4.82-.76 1.27-1.08.75-.53 1.93.36 1.85 1.19-.27 2.86.69 5.83 2.89 8.02a9.96 9.96 0 0 0 8.02 2.89m-1.64 2.02a12.08 12.08 0 0 1-7.8-3.47c-2.17-2.19-3.33-5-3.49-7.82-2.81 3.14-2.7 7.96.31 10.98 3.02 3.01 7.84 3.12 10.98.31"></path></svg>
+      </label>
+    
+  
+    
+    
+    
+    <input class="md-option" data-md-color-media="" data-md-color-scheme="slate" data-md-color-primary="deep-orange" data-md-color-accent="blue" aria-label="Cambiar a modo claro" type="radio" name="__palette" id="__palette_1">
+    
+      <label class="md-header__button md-icon" title="Cambiar a modo claro" for="__palette_0" hidden="">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M12 7a5 5 0 0 1 5 5 5 5 0 0 1-5 5 5 5 0 0 1-5-5 5 5 0 0 1 5-5m0 2a3 3 0 0 0-3 3 3 3 0 0 0 3 3 3 3 0 0 0 3-3 3 3 0 0 0-3-3m0-7 2.39 3.42C13.65 5.15 12.84 5 12 5s-1.65.15-2.39.42zM3.34 7l4.16-.35A7.2 7.2 0 0 0 5.94 8.5c-.44.74-.69 1.5-.83 2.29zm.02 10 1.76-3.77a7.131 7.131 0 0 0 2.38 4.14zM20.65 7l-1.77 3.79a7.02 7.02 0 0 0-2.38-4.15zm-.01 10-4.14.36c.59-.51 1.12-1.14 1.54-1.86.42-.73.69-1.5.83-2.29zM12 22l-2.41-3.44c.74.27 1.55.44 2.41.44.82 0 1.63-.17 2.37-.44z"></path></svg>
+      </label>
+    
+  
+</form>
+      
+    
+    
+      <script>var palette=__md_get("__palette");if(palette&&palette.color){if("(prefers-color-scheme)"===palette.color.media){var media=matchMedia("(prefers-color-scheme: light)"),input=document.querySelector(media.matches?"[data-md-color-media='(prefers-color-scheme: light)']":"[data-md-color-media='(prefers-color-scheme: dark)']");palette.color.media=input.getAttribute("data-md-color-media"),palette.color.scheme=input.getAttribute("data-md-color-scheme"),palette.color.primary=input.getAttribute("data-md-color-primary"),palette.color.accent=input.getAttribute("data-md-color-accent")}for(var[key,value]of Object.entries(palette.color))document.body.setAttribute("data-md-color-"+key,value)}</script>
+    
+    
+    
+      
+      
+        <label class="md-header__button md-icon" for="__search">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        </label>
+        <div class="md-search" data-md-component="search" role="dialog">
+  <label class="md-search__overlay" for="__search"></label>
+  <div class="md-search__inner" role="search">
+    <form class="md-search__form" name="search">
+      <input type="text" class="md-search__input" name="query" aria-label="Búsqueda" placeholder="Búsqueda" autocapitalize="off" autocorrect="off" autocomplete="off" spellcheck="false" data-md-component="search-query" required="">
+      <label class="md-search__icon md-icon" for="__search">
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9.5 3A6.5 6.5 0 0 1 16 9.5c0 1.61-.59 3.09-1.56 4.23l.27.27h.79l5 5-1.5 1.5-5-5v-.79l-.27-.27A6.52 6.52 0 0 1 9.5 16 6.5 6.5 0 0 1 3 9.5 6.5 6.5 0 0 1 9.5 3m0 2C7 5 5 7 5 9.5S7 14 9.5 14 14 12 14 9.5 12 5 9.5 5"></path></svg>
+        
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+      </label>
+      <nav class="md-search__options" aria-label="Buscar">
+        
+        <button type="reset" class="md-search__icon md-icon" title="Limpiar" aria-label="Limpiar" tabindex="-1">
+          
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M19 6.41 17.59 5 12 10.59 6.41 5 5 6.41 10.59 12 5 17.59 6.41 19 12 13.41 17.59 19 19 17.59 13.41 12z"></path></svg>
+        </button>
+      </nav>
+      
+    </form>
+    <div class="md-search__output">
+      <div class="md-search__scrollwrap" tabindex="0" data-md-scrollfix="">
+        <div class="md-search-result" data-md-component="search-result">
+          <div class="md-search-result__meta">
+            Inicializando búsqueda
+          </div>
+          <ol class="md-search-result__list" role="presentation"></ol>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+      
+    
+    
+  </nav>
+  
+</header>
+    
+    <div class="md-container" data-md-component="container">
+      
+      
+        
+          
+        
+      
+      <main class="md-main" data-md-component="main">
+        <div class="md-main__inner md-grid">
+          
+            
+              
+              <div class="md-sidebar md-sidebar--primary" data-md-component="sidebar" data-md-type="navigation">
+                <div class="md-sidebar__scrollwrap">
+                  <div class="md-sidebar__inner">
+                    
+
+
+
+  
+
+<nav class="md-nav md-nav--primary md-nav--integrated" aria-label="Navegación" data-md-level="0">
+  <label class="md-nav__title" for="__drawer">
+    <a href="../../index.html" title="Programación" class="md-nav__button md-logo" aria-label="Programación" data-md-component="logo">
+      
+  <img src="../../img/logofp.png" alt="logo">
+
+    </a>
+    Programación
+  </label>
+  
+  <ul class="md-nav__list" data-md-scrollfix="">
+    
+      
+      
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../../index.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Inicio
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_2">
+        
+          
+          <label class="md-nav__link" for="__nav_2" id="__nav_2_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 01. Elementos de un programa informático
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_2">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 01. Elementos de un programa informático
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 01
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01/011_ProgramaLenguajes.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.1. Programa y lenguajes de programación
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01/012_LenguajeJava.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.2. El lenguaje de programación Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01/013_Estructura.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.3. Estructura y bloques fundamentales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut01/014_IDE.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    1.4. IDE
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_3">
+        
+          
+          <label class="md-nav__link" for="__nav_3" id="__nav_3_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 02. Elementos básicos de un lenguaje de programación
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_3">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 02. Elementos básicos de un lenguaje de programación
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 02
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/021_TiposDatos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.1. Tipos de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/022_Fechas.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.2. Fechas
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/023_ConstantesLiterales.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.3. Constanstes literales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/024_Variables.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.4. Variables
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/025_OperadoresExpresiones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.5. Operadores y expresiones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/026_Precedencia.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.6. Precedencia de operadores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/027_Casting.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.7. Casting
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/028_Comentarios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.8. Comentarios
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/029_IOConsola.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.9. Entrada y salida de datos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut02/0210_ConvencionesNombres.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    2.10. Convenciones de nombres en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_4">
+        
+          
+          <label class="md-nav__link" for="__nav_4" id="__nav_4_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 03. Estructuras de control
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_4">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 03. Estructuras de control
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 03
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/031_EstructuraSecuencial.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.1. Estructuras secuenciales
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/032_EstructuraSeleccion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.2. Estructuras de selección
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/033_EstructuraRepeticion.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.3. Estructutas de repetición
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/034_EstructuraSalto.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.4. Estructuras de salto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/035_ComentariosEstructurados.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.5. Comentarios estruturados
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/036_DebugJavaVSCode.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.6. Debug Java en VS Code
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut03/037_RepasoProgramacionEstructurada.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    3.7. Repaso Programación Estructurada
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_5">
+        
+          
+          <label class="md-nav__link" for="__nav_5" id="__nav_5_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 04. Programación modular
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_5">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 04. Programación modular
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 04
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04/041_ConceptoClase.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.1. Concepto de clase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04/042_EstructuraClase.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.2. Estructura de una clase
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04/043_CreacionAtributos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.3. Creación de atributos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04/044_CreacionMetodos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.4. Creación de métodos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut04/045_Recursividad.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    4.5 Recursividad
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_6">
+        
+          
+          <label class="md-nav__link" for="__nav_6" id="__nav_6_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 05. Arrays
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+          <label class="md-nav__title" for="__nav_6">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 05. Arrays
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05/ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 05
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05/051_Arrays.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.1. Concepto de array
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05/052_Operaciones.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.2. Operaciones
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05/053_ArrayCaracteres.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.3. Array de caracteres
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="../ut05/054_ArrayMultidimensional.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    5.4. Array multidimensional
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+      
+      
+  
+  
+    
+  
+  
+  
+    
+    
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+        
+      
+    
+    
+    
+    
+    <li class="md-nav__item md-nav__item--active md-nav__item--nested">
+      
+        
+        
+        <input class="md-nav__toggle md-toggle " type="checkbox" id="__nav_7" checked="">
+        
+          
+          <label class="md-nav__link" for="__nav_7" id="__nav_7_label" tabindex="0">
+            
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    UT 06. Programación orientada a objetos
+  
+
+    
+  </span>
+  
+  
+
+            <span class="md-nav__icon md-icon"></span>
+          </label>
+        
+        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="true">
+          <label class="md-nav__title" for="__nav_7">
+            <span class="md-nav__icon md-icon"></span>
+            
+  
+    UT 06. Programación orientada a objetos
+  
+
+          </label>
+          <ul class="md-nav__list" data-md-scrollfix="">
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="ResumenUT.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Propuesta didáctica UT 06
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="Reto_01.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    Reto
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="061_ConceptosPrevios.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.1. Conceptos previos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="062_Clases.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.2. Clases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="063_Objetos.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.3. Objetos
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="064_CrearClases.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.4. Crear clases
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="065_Scope.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.5. Scope
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="066_Sobrecarga.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.6. Sobrecarga
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="067_Constructores.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.7. Constructores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="068_Destructores.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.8. Destructores
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="069_This.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.9. This
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0610_SetterGetter.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.10. Setters y Getters
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0611_Math.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.11. Clase Math
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0612_Strings.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.12. Clase Strings
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+  
+  
+    <li class="md-nav__item">
+      <a href="0613_Arrays.html" class="md-nav__link">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.13. Clase Arrays
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+    </li>
+  
+
+              
+            
+              
+                
+  
+  
+    
+  
+  
+  
+    <li class="md-nav__item md-nav__item--active">
+      
+      <input class="md-nav__toggle md-toggle" type="checkbox" id="__toc">
+      
+      
+        
+      
+      
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.14. Fechas en Java
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
+      <a href="0614_Fechas.html" class="md-nav__link md-nav__link--active">
+        
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.14. Fechas en Java
+  
+
+    
+  </span>
+  
+  
+
+      </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-elegir-el-tipo-de-dato" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Elegir el tipo de dato
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="1. Elegir el tipo de dato">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#primer-programa-prestamo-de-un-libro" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Primer programa · Préstamo de un libro
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-crear-y-consultar-fechas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. Crear y consultar fechas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. Crear y consultar fechas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#la-fecha-actual-y-una-fecha-concreta" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        La fecha actual y una fecha concreta
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#consultar-las-partes-de-una-fecha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Consultar las partes de una fecha
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-convertir-entre-texto-y-fecha" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. Convertir entre texto y fecha
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="3. Convertir entre texto y fecha">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#formato-iso-y-formato-diamesano" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Formato ISO y formato día/mes/año
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#mostrar-el-dia-y-el-mes-en-espanol" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Mostrar el día y el mes en español
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-sumar-restar-y-cambiar-componentes" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Sumar, restar y cambiar componentes
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Sumar, restar y cambiar componentes">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#un-mes-de-calendario-y-30-dias" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Un mes de calendario y 30 días
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-comparar-fechas-y-comprobar-plazos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Comparar fechas y comprobar plazos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#6-calcular-el-tiempo-entre-dos-fechas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        6. Calcular el tiempo entre dos fechas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="6. Calcular el tiempo entre dos fechas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#edad-cumplida-con-period" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Edad cumplida con Period
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#dias-transcurridos-con-chronounitdays" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Días transcurridos con ChronoUnit.DAYS
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#7-trabajar-con-horas" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        7. Trabajar con horas
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="7. Trabajar con horas">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#hora-de-inicio-y-fin-de-una-clase" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Hora de inicio y fin de una clase
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#una-actividad-que-termina-al-dia-siguiente" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Una actividad que termina al día siguiente
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#8-programa-completo-control-de-prestamos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        8. Programa completo · Control de préstamos
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="8. Programa completo · Control de préstamos">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#validar-antes-de-calcular" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Validar antes de calcular
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#9-guia-rapida-y-enlaces" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        9. Guía rápida y enlaces
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="9. Guía rápida y enlaces">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#documentacion-y-tutoriales" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentación y tutoriales
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#actividades" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Actividades
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
+      
+    </li>
+  
+
+              
+            
+          </ul>
+        </nav>
+      
+    </li>
+  
+
+    
+  </ul>
+</nav>
+                  </div>
+                </div>
+              </div>
+            
+            
+          
+          
+            <div class="md-content" data-md-component="content">
+              
+              <article class="md-content__inner md-typeset">
+                
+                  
+
+
+
+<h1 id="fechas-y-horas-en-java">Fechas y horas en Java<a class="headerlink" href="#fechas-y-horas-en-java" title="Permanent link">¶</a></h1>
+<p>Una biblioteca presta un libro el 20 de febrero de 2028 durante 14 días naturales. ¿Qué día hay que devolverlo? Para resolverlo a mano tendríamos que recordar cuántos días tiene febrero y comprobar si el año es bisiesto. En Java podemos delegar ese cálculo en un objeto de tipo <code>LocalDate</code>.</p>
+<h2 id="1-elegir-el-tipo-de-dato">1. Elegir el tipo de dato<a class="headerlink" href="#1-elegir-el-tipo-de-dato" title="Permanent link">¶</a></h2>
+<p>El paquete <code>java.time</code>, disponible desde Java 8, proporciona clases para representar fechas, horas e intervalos. Antes de declarar una variable, piensa qué información necesita conservar el programa.</p>
+<table>
+<thead>
+<tr>
+<th>Información</th>
+<th>Tipo</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fecha de nacimiento</td>
+<td><code>LocalDate</code></td>
+<td>15 de mayo de 2007</td>
+</tr>
+<tr>
+<td>Hora de entrada</td>
+<td><code>LocalTime</code></td>
+<td>08:15</td>
+</tr>
+<tr>
+<td>Fecha y hora de un examen</td>
+<td><code>LocalDateTime</code></td>
+<td>12 de marzo de 2027 a las 10:30</td>
+</tr>
+<tr>
+<td>Fecha y hora con zona horaria</td>
+<td><code>ZonedDateTime</code></td>
+<td>12 de marzo de 2027 a las 10:30 en Madrid</td>
+</tr>
+<tr>
+<td>Edad expresada en años, meses y días</td>
+<td><code>Period</code></td>
+<td>19 años, 2 meses y 3 días</td>
+</tr>
+<tr>
+<td>Tiempo transcurrido en un examen</td>
+<td><code>Duration</code></td>
+<td>1 hora y 35 minutos</td>
+</tr>
+</tbody>
+</table>
+<p>Las clases que empiezan por <code>Local</code> representan los valores del calendario o del reloj sin guardar una zona horaria. Para la fecha de cumpleaños basta con <code>LocalDate</code>. Para coordinar una videollamada entre países resulta útil conocer también la zona horaria.</p>
+<h3 id="primer-programa-prestamo-de-un-libro">Primer programa · Préstamo de un libro<a class="headerlink" href="#primer-programa-prestamo-de-un-libro" title="Permanent link">¶</a></h3>
+<p>Guarda el código en <code>Main.java</code>. Los ejemplos breves de los apartados siguientes se pueden ejecutar por separado sustituyendo el contenido de <code>main</code> y conservando los <code>import</code>. El programa del apartado 8 tiene su propia clase.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.*</span><span class="p">;</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.format.DateTimeFormatter</span><span class="p">;</span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.format.ResolverStyle</span><span class="p">;</span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.temporal.ChronoUnit</span><span class="p">;</span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Locale</span><span class="p">;</span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Main</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">        </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">prestamo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2028</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prestamo</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">14</span><span class="p">);</span>
+</span><span id="__span-0-11"><span class="linenos" data-linenos="11 "></span>
+</span><span id="__span-0-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Préstamo = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">prestamo</span><span class="p">);</span>
+</span><span id="__span-0-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Devolución = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limite</span><span class="p">);</span>
+</span><span id="__span-0-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-15"><span class="linenos" data-linenos="15 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><strong>Salida</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos="1 "></span>Préstamo = 2028-02-20
+</span><span id="__span-1-2"><span class="linenos" data-linenos="2 "></span>Devolución = 2028-03-05
+</span></code></pre></div>
+<p>El día del préstamo es el día cero. Hasta el 29 de febrero transcurren 9 días y hasta el 5 de marzo, otros 5.</p>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Interpretación desde la <abbr title="Programación Orientada a Objetos">POO</abbr></th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>LocalDate prestamo</code></td>
+<td>Declaramos una variable que puede referirse a un objeto de tipo <code>LocalDate</code></td>
+</tr>
+<tr>
+<td><code>LocalDate.of(2028, 2, 20)</code></td>
+<td>Llamamos a un método estático de la clase para obtener una fecha</td>
+</tr>
+<tr>
+<td><code>prestamo.plusDays(14)</code></td>
+<td>Llamamos a un método de instancia sobre la fecha del préstamo</td>
+</tr>
+<tr>
+<td><code>LocalDate limite</code></td>
+<td>Guardamos la referencia a la fecha calculada</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-crear-y-consultar-fechas">2. Crear y consultar fechas<a class="headerlink" href="#2-crear-y-consultar-fechas" title="Permanent link">¶</a></h2>
+<h3 id="la-fecha-actual-y-una-fecha-concreta">La fecha actual y una fecha concreta<a class="headerlink" href="#la-fecha-actual-y-una-fecha-concreta" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">hoy</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">now</span><span class="p">();</span>
+</span><span id="__span-2-2"><span class="linenos" data-linenos="2 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">examen</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">);</span>
+</span><span id="__span-2-3"><span class="linenos" data-linenos="3 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">recuperacion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="n">Month</span><span class="p">.</span><span class="na">MARCH</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">);</span>
+</span><span id="__span-2-4"><span class="linenos" data-linenos="4 "></span>
+</span><span id="__span-2-5"><span class="linenos" data-linenos="5 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">hoy</span><span class="p">);</span><span class="w">          </span><span class="c1">// Depende del día de ejecución</span>
+</span><span id="__span-2-6"><span class="linenos" data-linenos="6 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">examen</span><span class="p">);</span><span class="w">       </span><span class="c1">// 2027-03-12</span>
+</span><span id="__span-2-7"><span class="linenos" data-linenos="7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">recuperacion</span><span class="p">);</span><span class="w"> </span><span class="c1">// 2027-03-19</span>
+</span></code></pre></div>
+<p><code>now()</code> consulta el reloj y la zona horaria predeterminada del sistema. En <code>of(año, mes, día)</code> los meses van del 1 al 12. También podemos utilizar constantes como <code>Month.JANUARY</code> o <code>Month.DECEMBER</code>.</p>
+<h3 id="consultar-las-partes-de-una-fecha">Consultar las partes de una fecha<a class="headerlink" href="#consultar-las-partes-de-una-fecha" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos=" 1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2028</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">29</span><span class="p">);</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos=" 3 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">getYear</span><span class="p">());</span><span class="w">       </span><span class="c1">// 2028</span>
+</span><span id="__span-3-4"><span class="linenos" data-linenos=" 4 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">getMonthValue</span><span class="p">());</span><span class="w"> </span><span class="c1">// 2</span>
+</span><span id="__span-3-5"><span class="linenos" data-linenos=" 5 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">getMonth</span><span class="p">());</span><span class="w">      </span><span class="c1">// FEBRUARY</span>
+</span><span id="__span-3-6"><span class="linenos" data-linenos=" 6 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">getDayOfMonth</span><span class="p">());</span><span class="w"> </span><span class="c1">// 29</span>
+</span><span id="__span-3-7"><span class="linenos" data-linenos=" 7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">getDayOfWeek</span><span class="p">());</span><span class="w">  </span><span class="c1">// TUESDAY</span>
+</span><span id="__span-3-8"><span class="linenos" data-linenos=" 8 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">getDayOfYear</span><span class="p">());</span><span class="w">  </span><span class="c1">// 60</span>
+</span><span id="__span-3-9"><span class="linenos" data-linenos=" 9 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">lengthOfMonth</span><span class="p">());</span><span class="w"> </span><span class="c1">// 29</span>
+</span><span id="__span-3-10"><span class="linenos" data-linenos="10 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">isLeapYear</span><span class="p">());</span><span class="w">    </span><span class="c1">// true</span>
+</span></code></pre></div>
+<p><code>getMonthValue()</code> devuelve un entero. <code>getMonth()</code> y <code>getDayOfWeek()</code> devuelven valores de los tipos enumerados <code>Month</code> y <code>DayOfWeek</code>. Un enumerado reúne un conjunto cerrado de constantes y permite expresar condiciones sin depender del idioma del texto.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos="1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">13</span><span class="p">);</span>
+</span><span id="__span-4-2"><span class="linenos" data-linenos="2 "></span><span class="n">DayOfWeek</span><span class="w"> </span><span class="n">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">getDayOfWeek</span><span class="p">();</span>
+</span><span id="__span-4-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-4-4"><span class="linenos" data-linenos="4 "></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">dia</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DayOfWeek</span><span class="p">.</span><span class="na">SATURDAY</span><span class="w"> </span><span class="o">||</span><span class="w"> </span><span class="n">dia</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="n">DayOfWeek</span><span class="p">.</span><span class="na">SUNDAY</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-5"><span class="linenos" data-linenos="5 "></span><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Fin de semana"</span><span class="p">);</span>
+</span><span id="__span-4-6"><span class="linenos" data-linenos="6 "></span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-4-7"><span class="linenos" data-linenos="7 "></span><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"De lunes a viernes"</span><span class="p">);</span>
+</span><span id="__span-4-8"><span class="linenos" data-linenos="8 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p>Aquí utilizamos <code>==</code> para comparar constantes de un enumerado. Para comprobar si dos objetos <code>LocalDate</code> representan la misma fecha utilizaremos <code>equals()</code>.</p>
+<h2 id="3-convertir-entre-texto-y-fecha">3. Convertir entre texto y fecha<a class="headerlink" href="#3-convertir-entre-texto-y-fecha" title="Permanent link">¶</a></h2>
+<p>Al leer con <code>Scanner.nextLine()</code> obtenemos un <code>String</code>. Para poder sumar días o comparar fechas debemos interpretar ese texto. Al mostrar el resultado podemos elegir cómo escribirlo.</p>
+<table>
+<thead>
+<tr>
+<th>Operación</th>
+<th>Entrada</th>
+<th>Método</th>
+<th>Salida</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Interpretar texto</td>
+<td><code>"05/03/2028"</code></td>
+<td><code>LocalDate.parse(texto, formato)</code></td>
+<td>Un objeto <code>LocalDate</code></td>
+</tr>
+<tr>
+<td>Presentar una fecha</td>
+<td>Un objeto <code>LocalDate</code></td>
+<td><code>fecha.format(formato)</code></td>
+<td><code>"05/03/2028"</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="formato-iso-y-formato-diamesano">Formato ISO y formato día/mes/año<a class="headerlink" href="#formato-iso-y-formato-diamesano" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos=" 1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fechaISO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"2028-03-05"</span><span class="p">);</span>
+</span><span id="__span-5-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-5-3"><span class="linenos" data-linenos=" 3 "></span><span class="n">DateTimeFormatter</span><span class="w"> </span><span class="n">formato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"dd/MM/uuuu"</span><span class="p">)</span>
+</span><span id="__span-5-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="p">.</span><span class="na">withResolverStyle</span><span class="p">(</span><span class="n">ResolverStyle</span><span class="p">.</span><span class="na">STRICT</span><span class="p">);</span>
+</span><span id="__span-5-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-5-6"><span class="linenos" data-linenos=" 6 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="s">"05/03/2028"</span><span class="p">,</span><span class="w"> </span><span class="n">formato</span><span class="p">);</span>
+</span><span id="__span-5-7"><span class="linenos" data-linenos=" 7 "></span><span class="n">String</span><span class="w"> </span><span class="n">salida</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">formato</span><span class="p">);</span>
+</span><span id="__span-5-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-5-9"><span class="linenos" data-linenos=" 9 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">);</span><span class="w">                 </span><span class="c1">// 2028-03-05</span>
+</span><span id="__span-5-10"><span class="linenos" data-linenos="10 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">salida</span><span class="p">);</span><span class="w">                </span><span class="c1">// 05/03/2028</span>
+</span><span id="__span-5-11"><span class="linenos" data-linenos="11 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">fechaISO</span><span class="p">));</span><span class="w"> </span><span class="c1">// true</span>
+</span></code></pre></div>
+<p>El objeto conserva el año, el mes y el día. El formato pertenece a la representación textual. Por eso podemos mostrar la misma fecha de distintas maneras.</p>
+<table>
+<thead>
+<tr>
+<th>Símbolo</th>
+<th>Significado</th>
+<th>Ejemplo</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>dd</code></td>
+<td>Día del mes con dos cifras</td>
+<td>05</td>
+</tr>
+<tr>
+<td><code>MM</code></td>
+<td>Mes con dos cifras</td>
+<td>03</td>
+</tr>
+<tr>
+<td><code>MMMM</code></td>
+<td>Nombre completo del mes</td>
+<td>marzo</td>
+</tr>
+<tr>
+<td><code>uuuu</code></td>
+<td>Año del calendario con cuatro cifras para las fechas habituales</td>
+<td>2028</td>
+</tr>
+<tr>
+<td><code>EEEE</code></td>
+<td>Nombre completo del día de la semana</td>
+<td>domingo</td>
+</tr>
+<tr>
+<td><code>HH</code></td>
+<td>Hora de 00 a 23</td>
+<td>17</td>
+</tr>
+<tr>
+<td><code>mm</code></td>
+<td>Minutos</td>
+<td>08</td>
+</tr>
+<tr>
+<td><code>ss</code></td>
+<td>Segundos</td>
+<td>04</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition warning">
+<p class="admonition-title">Las mayúsculas cambian el significado</p>
+<p><code>MM</code> representa el mes y <code>mm</code> los minutos. Para leer fechas con validación estricta usaremos <code>uuuu</code>. El patrón <code>yyyy</code> representa el año dentro de una era y <code>YYYY</code> corresponde al año basado en semanas, que puede cambiar antes o después del 1 de enero.</p>
+</div>
+<h3 id="mostrar-el-dia-y-el-mes-en-espanol">Mostrar el día y el mes en español<a class="headerlink" href="#mostrar-el-dia-y-el-mes-en-espanol" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos="1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2028</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">5</span><span class="p">);</span>
+</span><span id="__span-6-2"><span class="linenos" data-linenos="2 "></span><span class="n">Locale</span><span class="w"> </span><span class="n">idioma</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Locale</span><span class="p">.</span><span class="na">forLanguageTag</span><span class="p">(</span><span class="s">"es-ES"</span><span class="p">);</span>
+</span><span id="__span-6-3"><span class="linenos" data-linenos="3 "></span><span class="n">DateTimeFormatter</span><span class="w"> </span><span class="n">largo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span>
+</span><span id="__span-6-4"><span class="linenos" data-linenos="4 "></span><span class="w">        </span><span class="s">"EEEE, d 'de' MMMM 'de' uuuu"</span><span class="p">,</span><span class="w"> </span><span class="n">idioma</span><span class="p">);</span>
+</span><span id="__span-6-5"><span class="linenos" data-linenos="5 "></span>
+</span><span id="__span-6-6"><span class="linenos" data-linenos="6 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">largo</span><span class="p">));</span><span class="w"> </span><span class="c1">// domingo, 5 de marzo de 2028</span>
+</span></code></pre></div>
+<p>Las comillas simples del patrón indican que la palabra <code>de</code> debe aparecer literalmente. Al indicar el idioma, obtenemos los nombres en español aunque el equipo tenga otra configuración.</p>
+<h2 id="4-sumar-restar-y-cambiar-componentes">4. Sumar, restar y cambiar componentes<a class="headerlink" href="#4-sumar-restar-y-cambiar-componentes" title="Permanent link">¶</a></h2>
+<p>Al igual que <code>String</code>, <code>LocalDate</code> es <strong>inmutable</strong>. Una operación devuelve su resultado y conserva la fecha de partida.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos=" 1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">);</span>
+</span><span id="__span-7-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-7-3"><span class="linenos" data-linenos=" 3 "></span><span class="n">fecha</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-7-4"><span class="linenos" data-linenos=" 4 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">);</span><span class="w"> </span><span class="c1">// 2027-12-31</span>
+</span><span id="__span-7-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-7-6"><span class="linenos" data-linenos=" 6 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">siguiente</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-7-7"><span class="linenos" data-linenos=" 7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">siguiente</span><span class="p">);</span><span class="w"> </span><span class="c1">// 2028-01-01</span>
+</span><span id="__span-7-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-7-9"><span class="linenos" data-linenos=" 9 "></span><span class="n">fecha</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">fecha</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">1</span><span class="p">);</span>
+</span><span id="__span-7-10"><span class="linenos" data-linenos="10 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fecha</span><span class="p">);</span><span class="w"> </span><span class="c1">// 2028-01-01</span>
+</span></code></pre></div>
+<p>La primera llamada descarta el resultado. La segunda lo guarda en otra variable. La tercera actualiza la referencia almacenada en <code>fecha</code>.</p>
+<h3 id="un-mes-de-calendario-y-30-dias">Un mes de calendario y 30 días<a class="headerlink" href="#un-mes-de-calendario-y-30-dias" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-8-1"><span class="linenos" data-linenos="1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2028</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">);</span>
+</span><span id="__span-8-2"><span class="linenos" data-linenos="2 "></span>
+</span><span id="__span-8-3"><span class="linenos" data-linenos="3 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">.</span><span class="na">plusMonths</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span><span class="w">      </span><span class="c1">// 2028-02-29</span>
+</span><span id="__span-8-4"><span class="linenos" data-linenos="4 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="mi">30</span><span class="p">));</span><span class="w">       </span><span class="c1">// 2028-03-01</span>
+</span><span id="__span-8-5"><span class="linenos" data-linenos="5 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">.</span><span class="na">minusWeeks</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span><span class="w">      </span><span class="c1">// 2028-01-24</span>
+</span><span id="__span-8-6"><span class="linenos" data-linenos="6 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">.</span><span class="na">withDayOfMonth</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span><span class="w">  </span><span class="c1">// 2028-01-01</span>
+</span><span id="__span-8-7"><span class="linenos" data-linenos="7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">.</span><span class="na">plusYears</span><span class="p">(</span><span class="mi">1</span><span class="p">));</span><span class="w">       </span><span class="c1">// 2029-01-31</span>
+</span></code></pre></div>
+<p>Cuando sumamos un mes al 31 de enero, febrero carece de día 31. <code>plusMonths</code> ajusta el resultado al último día válido del mes de destino. En cambio, al construir directamente una fecha imposible con <code>LocalDate.of(2028, 2, 31)</code>, Java lanza una <code>DateTimeException</code>.</p>
+<h2 id="5-comparar-fechas-y-comprobar-plazos">5. Comparar fechas y comprobar plazos<a class="headerlink" href="#5-comparar-fechas-y-comprobar-plazos" title="Permanent link">¶</a></h2>
+<p>Una tarea se puede entregar hasta el 15 de marzo incluido. Las entregas del propio día 15 siguen dentro de plazo.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-9-1"><span class="linenos" data-linenos=" 1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">);</span>
+</span><span id="__span-9-2"><span class="linenos" data-linenos=" 2 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">entrega</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">3</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">);</span>
+</span><span id="__span-9-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-9-4"><span class="linenos" data-linenos=" 4 "></span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entrega</span><span class="p">.</span><span class="na">isBefore</span><span class="p">(</span><span class="n">limite</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Entrega anticipada"</span><span class="p">);</span>
+</span><span id="__span-9-6"><span class="linenos" data-linenos=" 6 "></span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">entrega</span><span class="p">.</span><span class="na">equals</span><span class="p">(</span><span class="n">limite</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Entrega el último día"</span><span class="p">);</span>
+</span><span id="__span-9-8"><span class="linenos" data-linenos=" 8 "></span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-9-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Entrega fuera de plazo"</span><span class="p">);</span>
+</span><span id="__span-9-10"><span class="linenos" data-linenos="10 "></span><span class="p">}</span>
+</span><span id="__span-9-11"><span class="linenos" data-linenos="11 "></span>
+</span><span id="__span-9-12"><span class="linenos" data-linenos="12 "></span><span class="kt">boolean</span><span class="w"> </span><span class="n">enPlazo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="o">!</span><span class="n">entrega</span><span class="p">.</span><span class="na">isAfter</span><span class="p">(</span><span class="n">limite</span><span class="p">);</span>
+</span><span id="__span-9-13"><span class="linenos" data-linenos="13 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">enPlazo</span><span class="p">);</span><span class="w"> </span><span class="c1">// true</span>
+</span></code></pre></div>
+<table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th><code>isBefore(limite)</code></th>
+<th><code>equals(limite)</code></th>
+<th><code>isAfter(limite)</code></th>
+<th>¿En plazo?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>14/03/2027</td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>15/03/2027</td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td><code>false</code></td>
+<td>Sí</td>
+</tr>
+<tr>
+<td>16/03/2027</td>
+<td><code>false</code></td>
+<td><code>false</code></td>
+<td><code>true</code></td>
+<td>No</td>
+</tr>
+</tbody>
+</table>
+<p>Si hay una hora de cierre, por ejemplo las 20:00, necesitamos comparar también la hora. Para eso utilizaremos <code>LocalDateTime</code>.</p>
+<h2 id="6-calcular-el-tiempo-entre-dos-fechas">6. Calcular el tiempo entre dos fechas<a class="headerlink" href="#6-calcular-el-tiempo-entre-dos-fechas" title="Permanent link">¶</a></h2>
+<h3 id="edad-cumplida-con-period">Edad cumplida con Period<a class="headerlink" href="#edad-cumplida-con-period" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-10-1"><span class="linenos" data-linenos="1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">nacimiento</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2007</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">20</span><span class="p">);</span>
+</span><span id="__span-10-2"><span class="linenos" data-linenos="2 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">consulta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2026</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">,</span><span class="w"> </span><span class="mi">19</span><span class="p">);</span>
+</span><span id="__span-10-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-10-4"><span class="linenos" data-linenos="4 "></span><span class="n">Period</span><span class="w"> </span><span class="n">edad</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Period</span><span class="p">.</span><span class="na">between</span><span class="p">(</span><span class="n">nacimiento</span><span class="p">,</span><span class="w"> </span><span class="n">consulta</span><span class="p">);</span>
+</span><span id="__span-10-5"><span class="linenos" data-linenos="5 "></span>
+</span><span id="__span-10-6"><span class="linenos" data-linenos="6 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">edad</span><span class="p">.</span><span class="na">getYears</span><span class="p">());</span><span class="w">  </span><span class="c1">// 18</span>
+</span><span id="__span-10-7"><span class="linenos" data-linenos="7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">edad</span><span class="p">.</span><span class="na">getMonths</span><span class="p">());</span><span class="w"> </span><span class="c1">// 11</span>
+</span><span id="__span-10-8"><span class="linenos" data-linenos="8 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">edad</span><span class="p">.</span><span class="na">getDays</span><span class="p">());</span><span class="w">   </span><span class="c1">// 29</span>
+</span></code></pre></div>
+<p>Si restamos solo los años, obtenemos 19. Sin embargo, todavía falta un día para el cumpleaños. <code>Period.between</code> permite consultar los años completos, los meses y los días restantes. Para obtener la edad actual se puede sustituir la fecha de consulta por <code>LocalDate.now()</code>.</p>
+<h3 id="dias-transcurridos-con-chronounitdays">Días transcurridos con ChronoUnit.DAYS<a class="headerlink" href="#dias-transcurridos-con-chronounitdays" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-11-1"><span class="linenos" data-linenos=" 1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">,</span><span class="w"> </span><span class="mi">10</span><span class="p">);</span>
+</span><span id="__span-11-2"><span class="linenos" data-linenos=" 2 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">fin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">);</span>
+</span><span id="__span-11-3"><span class="linenos" data-linenos=" 3 "></span>
+</span><span id="__span-11-4"><span class="linenos" data-linenos=" 4 "></span><span class="n">Period</span><span class="w"> </span><span class="n">periodo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Period</span><span class="p">.</span><span class="na">between</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span><span class="w"> </span><span class="n">fin</span><span class="p">);</span>
+</span><span id="__span-11-5"><span class="linenos" data-linenos=" 5 "></span><span class="kt">long</span><span class="w"> </span><span class="n">total</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ChronoUnit</span><span class="p">.</span><span class="na">DAYS</span><span class="p">.</span><span class="na">between</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span><span class="w"> </span><span class="n">fin</span><span class="p">);</span>
+</span><span id="__span-11-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-11-7"><span class="linenos" data-linenos=" 7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">periodo</span><span class="p">.</span><span class="na">getMonths</span><span class="p">());</span><span class="w"> </span><span class="c1">// 1</span>
+</span><span id="__span-11-8"><span class="linenos" data-linenos=" 8 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">periodo</span><span class="p">.</span><span class="na">getDays</span><span class="p">());</span><span class="w">   </span><span class="c1">// 5</span>
+</span><span id="__span-11-9"><span class="linenos" data-linenos=" 9 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">total</span><span class="p">);</span><span class="w">               </span><span class="c1">// 36</span>
+</span><span id="__span-11-10"><span class="linenos" data-linenos="10 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">ChronoUnit</span><span class="p">.</span><span class="na">DAYS</span><span class="p">.</span><span class="na">between</span><span class="p">(</span><span class="n">fin</span><span class="p">,</span><span class="w"> </span><span class="n">inicio</span><span class="p">));</span><span class="w"> </span><span class="c1">// -36</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">¿Han pasado 5 días o 36?</p>
+<p>Del 10 de enero al 10 de febrero transcurre un mes. Del 10 al 15 de febrero pasan otros 5 días. <code>periodo.getDays()</code> devuelve esos 5 días restantes. <code>ChronoUnit.DAYS.between</code> cuenta los 36 días transcurridos en total y devuelve un <code>long</code>.</p>
+</div>
+<p>Para dos fechas iguales, <code>between</code> devuelve cero días. Si una actividad ocupa desde el lunes hasta el viernes y contamos ambos días, ocupa 5 fechas de calendario aunque entre ellas transcurran 4 días. Para contar ambos extremos, comprueba primero que el final sea igual o posterior al inicio y suma 1 al resultado.</p>
+<h2 id="7-trabajar-con-horas">7. Trabajar con horas<a class="headerlink" href="#7-trabajar-con-horas" title="Permanent link">¶</a></h2>
+<h3 id="hora-de-inicio-y-fin-de-una-clase">Hora de inicio y fin de una clase<a class="headerlink" href="#hora-de-inicio-y-fin-de-una-clase" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-12-1"><span class="linenos" data-linenos="1 "></span><span class="n">LocalTime</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalTime</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">8</span><span class="p">,</span><span class="w"> </span><span class="mi">15</span><span class="p">);</span>
+</span><span id="__span-12-2"><span class="linenos" data-linenos="2 "></span><span class="n">LocalTime</span><span class="w"> </span><span class="n">fin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inicio</span><span class="p">.</span><span class="na">plusMinutes</span><span class="p">(</span><span class="mi">55</span><span class="p">);</span>
+</span><span id="__span-12-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-12-4"><span class="linenos" data-linenos="4 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">);</span><span class="w">          </span><span class="c1">// 08:15</span>
+</span><span id="__span-12-5"><span class="linenos" data-linenos="5 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fin</span><span class="p">);</span><span class="w">             </span><span class="c1">// 09:10</span>
+</span><span id="__span-12-6"><span class="linenos" data-linenos="6 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fin</span><span class="p">.</span><span class="na">getHour</span><span class="p">());</span><span class="w">   </span><span class="c1">// 9</span>
+</span><span id="__span-12-7"><span class="linenos" data-linenos="7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fin</span><span class="p">.</span><span class="na">getMinute</span><span class="p">());</span><span class="w"> </span><span class="c1">// 10</span>
+</span></code></pre></div>
+<p><code>LocalTime</code> representa una hora del reloj. Si a las 23:45 le sumas 30 minutos, obtienes las 00:15. Para conservar también el cambio de día necesitamos una fecha.</p>
+<h3 id="una-actividad-que-termina-al-dia-siguiente">Una actividad que termina al día siguiente<a class="headerlink" href="#una-actividad-que-termina-al-dia-siguiente" title="Permanent link">¶</a></h3>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-13-1"><span class="linenos" data-linenos=" 1 "></span><span class="n">LocalDate</span><span class="w"> </span><span class="n">dia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">2027</span><span class="p">,</span><span class="w"> </span><span class="mi">12</span><span class="p">,</span><span class="w"> </span><span class="mi">31</span><span class="p">);</span>
+</span><span id="__span-13-2"><span class="linenos" data-linenos=" 2 "></span><span class="n">LocalTime</span><span class="w"> </span><span class="n">hora</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">LocalTime</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="mi">23</span><span class="p">,</span><span class="w"> </span><span class="mi">45</span><span class="p">);</span>
+</span><span id="__span-13-3"><span class="linenos" data-linenos=" 3 "></span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">inicio</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">dia</span><span class="p">.</span><span class="na">atTime</span><span class="p">(</span><span class="n">hora</span><span class="p">);</span>
+</span><span id="__span-13-4"><span class="linenos" data-linenos=" 4 "></span><span class="n">LocalDateTime</span><span class="w"> </span><span class="n">fin</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">inicio</span><span class="p">.</span><span class="na">plusMinutes</span><span class="p">(</span><span class="mi">90</span><span class="p">);</span>
+</span><span id="__span-13-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-13-6"><span class="linenos" data-linenos=" 6 "></span><span class="n">DateTimeFormatter</span><span class="w"> </span><span class="n">formato</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"dd/MM/uuuu HH:mm"</span><span class="p">);</span>
+</span><span id="__span-13-7"><span class="linenos" data-linenos=" 7 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">inicio</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">formato</span><span class="p">));</span><span class="w"> </span><span class="c1">// 31/12/2027 23:45</span>
+</span><span id="__span-13-8"><span class="linenos" data-linenos=" 8 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">fin</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">formato</span><span class="p">));</span><span class="w">    </span><span class="c1">// 01/01/2028 01:15</span>
+</span><span id="__span-13-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-13-10"><span class="linenos" data-linenos="10 "></span><span class="n">Duration</span><span class="w"> </span><span class="n">duracion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Duration</span><span class="p">.</span><span class="na">between</span><span class="p">(</span><span class="n">inicio</span><span class="p">,</span><span class="w"> </span><span class="n">fin</span><span class="p">);</span>
+</span><span id="__span-13-11"><span class="linenos" data-linenos="11 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">duracion</span><span class="p">.</span><span class="na">toMinutes</span><span class="p">());</span><span class="w">     </span><span class="c1">// 90</span>
+</span><span id="__span-13-12"><span class="linenos" data-linenos="12 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">duracion</span><span class="p">.</span><span class="na">toHours</span><span class="p">());</span><span class="w">       </span><span class="c1">// 1</span>
+</span><span id="__span-13-13"><span class="linenos" data-linenos="13 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">duracion</span><span class="p">.</span><span class="na">toMinutesPart</span><span class="p">());</span><span class="w"> </span><span class="c1">// 30</span>
+</span></code></pre></div>
+<p><code>toMinutes()</code> devuelve los minutos totales. Para expresar el resultado como 1 hora y 30 minutos, combinamos <code>toHours()</code> con <code>toMinutesPart()</code>. Este ejemplo utiliza horas locales. Cuando intervengan cambios de horario de verano o distintas zonas horarias, conviene representar los extremos con <code>ZonedDateTime</code>.</p>
+<h2 id="8-programa-completo-control-de-prestamos">8. Programa completo · Control de préstamos<a class="headerlink" href="#8-programa-completo-control-de-prestamos" title="Permanent link">¶</a></h2>
+<p>Guarda el código en <code>Prestamos.java</code>. El programa solicita la fecha del préstamo y la de devolución real. La biblioteca concede 14 días naturales. El último día se admite sin retraso.</p>
+<h3 id="validar-antes-de-calcular">Validar antes de calcular<a class="headerlink" href="#validar-antes-de-calcular" title="Permanent link">¶</a></h3>
+<p>El programa comprueba dos condiciones distintas.</p>
+<ol>
+<li><strong>Formato y calendario.</strong> El texto debe seguir el patrón <code>dd/MM/uuuu</code> y corresponder a una fecha existente. <code>ResolverStyle.STRICT</code> permite rechazar entradas como <code>31/04/2027</code>.</li>
+<li><strong>Reglas del préstamo.</strong> La devolución puede realizarse el mismo día del préstamo o después. Una fecha anterior sería válida en el calendario, pero incoherente para esta operación.</li>
+</ol>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-14-1"><span class="linenos" data-linenos=" 1 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.LocalDate</span><span class="p">;</span>
+</span><span id="__span-14-2"><span class="linenos" data-linenos=" 2 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.format.DateTimeFormatter</span><span class="p">;</span>
+</span><span id="__span-14-3"><span class="linenos" data-linenos=" 3 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.format.DateTimeParseException</span><span class="p">;</span>
+</span><span id="__span-14-4"><span class="linenos" data-linenos=" 4 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.format.ResolverStyle</span><span class="p">;</span>
+</span><span id="__span-14-5"><span class="linenos" data-linenos=" 5 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.time.temporal.ChronoUnit</span><span class="p">;</span>
+</span><span id="__span-14-6"><span class="linenos" data-linenos=" 6 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.util.Scanner</span><span class="p">;</span>
+</span><span id="__span-14-7"><span class="linenos" data-linenos=" 7 "></span>
+</span><span id="__span-14-8"><span class="linenos" data-linenos=" 8 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Prestamos</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">DIAS_PRESTAMO</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">14</span><span class="p">;</span>
+</span><span id="__span-14-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kd">final</span><span class="w"> </span><span class="n">DateTimeFormatter</span><span class="w"> </span><span class="n">FORMATO</span><span class="w"> </span><span class="o">=</span>
+</span><span id="__span-14-11"><span class="linenos" data-linenos="11 "></span><span class="w">            </span><span class="n">DateTimeFormatter</span><span class="p">.</span><span class="na">ofPattern</span><span class="p">(</span><span class="s">"dd/MM/uuuu"</span><span class="p">)</span>
+</span><span id="__span-14-12"><span class="linenos" data-linenos="12 "></span><span class="w">                    </span><span class="p">.</span><span class="na">withResolverStyle</span><span class="p">(</span><span class="n">ResolverStyle</span><span class="p">.</span><span class="na">STRICT</span><span class="p">);</span>
+</span><span id="__span-14-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-14-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Scanner</span><span class="p">(</span><span class="n">System</span><span class="p">.</span><span class="na">in</span><span class="p">);</span>
+</span><span id="__span-14-16"><span class="linenos" data-linenos="16 "></span><span class="w">        </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">prestamo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leerFecha</span><span class="p">(</span><span class="n">teclado</span><span class="p">,</span><span class="w"> </span><span class="s">"Préstamo"</span><span class="p">);</span>
+</span><span id="__span-14-17"><span class="linenos" data-linenos="17 "></span><span class="w">        </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">limite</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">prestamo</span><span class="p">.</span><span class="na">plusDays</span><span class="p">(</span><span class="n">DIAS_PRESTAMO</span><span class="p">);</span>
+</span><span id="__span-14-18"><span class="linenos" data-linenos="18 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Fecha límite = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">limite</span><span class="p">.</span><span class="na">format</span><span class="p">(</span><span class="n">FORMATO</span><span class="p">));</span>
+</span><span id="__span-14-19"><span class="linenos" data-linenos="19 "></span>
+</span><span id="__span-14-20"><span class="linenos" data-linenos="20 "></span><span class="w">        </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">devolucion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leerFecha</span><span class="p">(</span><span class="n">teclado</span><span class="p">,</span><span class="w"> </span><span class="s">"Devolución"</span><span class="p">);</span>
+</span><span id="__span-14-21"><span class="linenos" data-linenos="21 "></span><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="n">devolucion</span><span class="p">.</span><span class="na">isBefore</span><span class="p">(</span><span class="n">prestamo</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-22"><span class="linenos" data-linenos="22 "></span><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"La devolución es anterior al préstamo."</span><span class="p">);</span>
+</span><span id="__span-14-23"><span class="linenos" data-linenos="23 "></span><span class="w">            </span><span class="n">devolucion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">leerFecha</span><span class="p">(</span><span class="n">teclado</span><span class="p">,</span><span class="w"> </span><span class="s">"Devolución"</span><span class="p">);</span>
+</span><span id="__span-14-24"><span class="linenos" data-linenos="24 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-14-25"><span class="linenos" data-linenos="25 "></span>
+</span><span id="__span-14-26"><span class="linenos" data-linenos="26 "></span><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">retraso</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">calcularRetraso</span><span class="p">(</span><span class="n">limite</span><span class="p">,</span><span class="w"> </span><span class="n">devolucion</span><span class="p">);</span>
+</span><span id="__span-14-27"><span class="linenos" data-linenos="27 "></span><span class="w">        </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">retraso</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-28"><span class="linenos" data-linenos="28 "></span><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Devolución en plazo."</span><span class="p">);</span>
+</span><span id="__span-14-29"><span class="linenos" data-linenos="29 "></span><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-30"><span class="linenos" data-linenos="30 "></span><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Días de retraso = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">retraso</span><span class="p">);</span>
+</span><span id="__span-14-31"><span class="linenos" data-linenos="31 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-14-32"><span class="linenos" data-linenos="32 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-14-33"><span class="linenos" data-linenos="33 "></span>
+</span><span id="__span-14-34"><span class="linenos" data-linenos="34 "></span><span class="w">    </span><span class="cm">/**</span>
+</span><span id="__span-14-35"><span class="linenos" data-linenos="35 "></span><span class="cm">     * Solicita una fecha hasta que la entrada sea válida.</span>
+</span><span id="__span-14-36"><span class="linenos" data-linenos="36 "></span><span class="cm">     * @param teclado lector de la entrada estándar</span>
+</span><span id="__span-14-37"><span class="linenos" data-linenos="37 "></span><span class="cm">     * @param mensaje nombre del dato solicitado</span>
+</span><span id="__span-14-38"><span class="linenos" data-linenos="38 "></span><span class="cm">     * @return fecha introducida por el usuario</span>
+</span><span id="__span-14-39"><span class="linenos" data-linenos="39 "></span><span class="cm">     */</span>
+</span><span id="__span-14-40"><span class="linenos" data-linenos="40 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="nf">leerFecha</span><span class="p">(</span><span class="n">Scanner</span><span class="w"> </span><span class="n">teclado</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">mensaje</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-41"><span class="linenos" data-linenos="41 "></span><span class="w">        </span><span class="k">while</span><span class="w"> </span><span class="p">(</span><span class="kc">true</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-42"><span class="linenos" data-linenos="42 "></span><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">print</span><span class="p">(</span><span class="n">mensaje</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" (dd/mm/aaaa): "</span><span class="p">);</span>
+</span><span id="__span-14-43"><span class="linenos" data-linenos="43 "></span><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">texto</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">teclado</span><span class="p">.</span><span class="na">nextLine</span><span class="p">().</span><span class="na">strip</span><span class="p">();</span>
+</span><span id="__span-14-44"><span class="linenos" data-linenos="44 "></span><span class="w">            </span><span class="k">try</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-45"><span class="linenos" data-linenos="45 "></span><span class="w">                </span><span class="k">return</span><span class="w"> </span><span class="n">LocalDate</span><span class="p">.</span><span class="na">parse</span><span class="p">(</span><span class="n">texto</span><span class="p">,</span><span class="w"> </span><span class="n">FORMATO</span><span class="p">);</span>
+</span><span id="__span-14-46"><span class="linenos" data-linenos="46 "></span><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">DateTimeParseException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-47"><span class="linenos" data-linenos="47 "></span><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Fecha incorrecta. Ejemplo válido: 20/02/2028"</span><span class="p">);</span>
+</span><span id="__span-14-48"><span class="linenos" data-linenos="48 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-14-49"><span class="linenos" data-linenos="49 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-14-50"><span class="linenos" data-linenos="50 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-14-51"><span class="linenos" data-linenos="51 "></span>
+</span><span id="__span-14-52"><span class="linenos" data-linenos="52 "></span><span class="w">    </span><span class="cm">/**</span>
+</span><span id="__span-14-53"><span class="linenos" data-linenos="53 "></span><span class="cm">     * @param limite último día admitido</span>
+</span><span id="__span-14-54"><span class="linenos" data-linenos="54 "></span><span class="cm">     * @param devolucion fecha de devolución real</span>
+</span><span id="__span-14-55"><span class="linenos" data-linenos="55 "></span><span class="cm">     * @return días de retraso o cero si se devuelve en plazo</span>
+</span><span id="__span-14-56"><span class="linenos" data-linenos="56 "></span><span class="cm">     */</span>
+</span><span id="__span-14-57"><span class="linenos" data-linenos="57 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">long</span><span class="w"> </span><span class="nf">calcularRetraso</span><span class="p">(</span><span class="n">LocalDate</span><span class="w"> </span><span class="n">limite</span><span class="p">,</span><span class="w"> </span><span class="n">LocalDate</span><span class="w"> </span><span class="n">devolucion</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-14-58"><span class="linenos" data-linenos="58 "></span><span class="w">        </span><span class="kt">long</span><span class="w"> </span><span class="n">diferencia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">ChronoUnit</span><span class="p">.</span><span class="na">DAYS</span><span class="p">.</span><span class="na">between</span><span class="p">(</span><span class="n">limite</span><span class="p">,</span><span class="w"> </span><span class="n">devolucion</span><span class="p">);</span>
+</span><span id="__span-14-59"><span class="linenos" data-linenos="59 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="n">Math</span><span class="p">.</span><span class="na">max</span><span class="p">(</span><span class="mi">0</span><span class="n">L</span><span class="p">,</span><span class="w"> </span><span class="n">diferencia</span><span class="p">);</span>
+</span><span id="__span-14-60"><span class="linenos" data-linenos="60 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-14-61"><span class="linenos" data-linenos="61 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><strong>Ejemplo de ejecución</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-15-1"><span class="linenos" data-linenos="1 "></span>Préstamo (dd/mm/aaaa): 30/02/2028
+</span><span id="__span-15-2"><span class="linenos" data-linenos="2 "></span>Fecha incorrecta. Ejemplo válido: 20/02/2028
+</span><span id="__span-15-3"><span class="linenos" data-linenos="3 "></span>Préstamo (dd/mm/aaaa): 20/02/2028
+</span><span id="__span-15-4"><span class="linenos" data-linenos="4 "></span>Fecha límite = 05/03/2028
+</span><span id="__span-15-5"><span class="linenos" data-linenos="5 "></span>Devolución (dd/mm/aaaa): 19/02/2028
+</span><span id="__span-15-6"><span class="linenos" data-linenos="6 "></span>La devolución es anterior al préstamo.
+</span><span id="__span-15-7"><span class="linenos" data-linenos="7 "></span>Devolución (dd/mm/aaaa): 08/03/2028
+</span><span id="__span-15-8"><span class="linenos" data-linenos="8 "></span>Días de retraso = 3
+</span></code></pre></div>
+<p>El bloque <code>try</code> intenta convertir el texto. Si la conversión falla, <code>catch</code> muestra el aviso y el bucle vuelve a pedir la fecha. Cuando la conversión tiene éxito, <code>return</code> termina el método. En <code>calcularRetraso</code>, <code>Math.max</code> evita mostrar retrasos negativos si el libro se devuelve antes del límite. El literal <code>0L</code> es un cero de tipo <code>long</code>.</p>
+<h2 id="9-guia-rapida-y-enlaces">9. Guía rápida y enlaces<a class="headerlink" href="#9-guia-rapida-y-enlaces" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Necesito…</th>
+<th>Expresión</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Obtener la fecha de hoy</td>
+<td><code>LocalDate.now()</code></td>
+<td><code>LocalDate</code></td>
+</tr>
+<tr>
+<td>Construir una fecha</td>
+<td><code>LocalDate.of(2028, 2, 29)</code></td>
+<td><code>LocalDate</code></td>
+</tr>
+<tr>
+<td>Leer texto como fecha</td>
+<td><code>LocalDate.parse(texto, formato)</code></td>
+<td><code>LocalDate</code></td>
+</tr>
+<tr>
+<td>Mostrar una fecha con formato</td>
+<td><code>fecha.format(formato)</code></td>
+<td><code>String</code></td>
+</tr>
+<tr>
+<td>Calcular otra fecha</td>
+<td><code>fecha.plusDays(7)</code>, <code>fecha.minusMonths(1)</code></td>
+<td><code>LocalDate</code></td>
+</tr>
+<tr>
+<td>Comparar fechas</td>
+<td><code>a.isBefore(b)</code>, <code>a.equals(b)</code>, <code>a.isAfter(b)</code></td>
+<td><code>boolean</code></td>
+</tr>
+<tr>
+<td>Calcular años, meses y días</td>
+<td><code>Period.between(a, b)</code></td>
+<td><code>Period</code></td>
+</tr>
+<tr>
+<td>Contar los días transcurridos</td>
+<td><code>ChronoUnit.DAYS.between(a, b)</code></td>
+<td><code>long</code></td>
+</tr>
+<tr>
+<td>Combinar fecha y hora</td>
+<td><code>fecha.atTime(hora)</code></td>
+<td><code>LocalDateTime</code></td>
+</tr>
+<tr>
+<td>Medir minutos entre dos fechas con hora</td>
+<td><code>Duration.between(inicio, fin).toMinutes()</code></td>
+<td><code>long</code></td>
+</tr>
+</tbody>
+</table>
+<h3 id="documentacion-y-tutoriales">Documentación y tutoriales<a class="headerlink" href="#documentacion-y-tutoriales" title="Permanent link">¶</a></h3>
+<ul>
+<li><a href="https://docs.oracle.com/javase/tutorial/datetime/iso/index.html">Tutorial de Oracle sobre fechas y horas</a> · Recorrido guiado por las clases del calendario con ejemplos básicos.</li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html">LocalDate</a> · Consulta los métodos para construir fechas y sumar días, meses o años.</li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/format/DateTimeFormatter.html">DateTimeFormatter</a> · Busca la tabla de patrones para interpretar y presentar fechas.</li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Period.html">Period</a> · Revisa cómo se descompone un intervalo en años, meses y días.</li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/temporal/ChronoUnit.html">ChronoUnit</a> · Consulta las unidades que puedes utilizar con <code>between</code>.</li>
+</ul>
+<h2 id="actividades">Actividades<a class="headerlink" href="#actividades" title="Permanent link">¶</a></h2>
+<p>Utiliza métodos para separar la entrada de datos, los cálculos y la salida. Puedes reutilizar <code>leerFecha</code> y la constante <code>FORMATO</code> del apartado anterior. Comprueba los resultados con las pruebas indicadas.</p>
+<ul>
+<li><strong><abbr title="Actividades de clase.">AC</abbr> 641</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr>/ <abbr title="Se han instanciado objetos a partir de clases predefinidas.">CE2c</abbr> <abbr title="Se han incorporado y utilizado librerías de objetos.">CE2g</abbr> <abbr title="Se han utilizado constructores.">CE2h</abbr>/ <abbr title="Escala de valores.">IC1</abbr> / 1p). Ficha de una fecha</li>
+</ul>
+<p>Pide una fecha por teclado. Muestra el día de la semana en español, el día del año, la cantidad de días del mes y si el año es bisiesto. Si la entrada es incorrecta, vuelve a solicitarla.</p>
+<table>
+<thead>
+<tr>
+<th>Entrada</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>29/02/2028</code></td>
+<td>Martes, día 60, mes de 29 días, año bisiesto</td>
+</tr>
+<tr>
+<td><code>29/02/2027</code></td>
+<td>Fecha incorrecta</td>
+</tr>
+<tr>
+<td><code>31/04/2027</code></td>
+<td>Fecha incorrecta</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><abbr title="Actividades de clase.">AC</abbr> 642</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr>/ <abbr title="Se han instanciado objetos a partir de clases predefinidas.">CE2c</abbr> <abbr title="Se han incorporado y utilizado librerías de objetos.">CE2g</abbr> <abbr title="Se han utilizado constructores.">CE2h</abbr>/ <abbr title="Escala de valores.">IC1</abbr> / 1p). Edad en una fecha concreta</li>
+</ul>
+<p>Implementa <code>static int calcularEdad(LocalDate nacimiento, LocalDate consulta)</code>. Antes de llamar al método, comprueba que la fecha de consulta sea igual o posterior al nacimiento. Muestra la edad en años cumplidos.</p>
+<p>Para una persona nacida el 20/10/2007, prueba con el 19/10/2026, el 20/10/2026 y el 21/10/2026. Los resultados deben ser 18, 19 y 19.</p>
+<ul>
+<li><strong><abbr title="Actividades de clase.">AC</abbr> 643</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr>/ <abbr title="Se han instanciado objetos a partir de clases predefinidas.">CE2c</abbr> <abbr title="Se han incorporado y utilizado librerías de objetos.">CE2g</abbr> <abbr title="Se han utilizado constructores.">CE2h</abbr>/ <abbr title="Escala de valores.">IC1</abbr> / 1p). Cuenta atrás para un examen</li>
+</ul>
+<p>Solicita la fecha de referencia y la fecha del examen. Indica cuántos días faltan, si el examen es hoy o cuántos días han pasado. El mensaje debe mostrar una cantidad positiva cuando el examen ya haya pasado.</p>
+<p>Con el 10/03/2027 como referencia, prueba los días 08, 10 y 15 de marzo. Deben aparecer los mensajes «Han pasado 2 días», «El examen es hoy» y «Faltan 5 días».</p>
+<ul>
+<li><strong><abbr title="Actividades de clase.">AC</abbr> 644</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr>/ <abbr title="Se han instanciado objetos a partir de clases predefinidas.">CE2c</abbr> <abbr title="Se han incorporado y utilizado librerías de objetos.">CE2g</abbr> <abbr title="Se han utilizado constructores.">CE2h</abbr>/ <abbr title="Escala de valores.">IC1</abbr> / 1p). Control de entregas en Aules</li>
+</ul>
+<p>Una tarea se cierra el 15/03/2027 a las 20:00. Lee la fecha y la hora de entrega con el patrón <code>dd/MM/uuuu HH:mm</code>. Indica si se ha entregado en plazo. En caso de retraso, calcula los minutos transcurridos desde el cierre.</p>
+<table>
+<thead>
+<tr>
+<th>Entrega</th>
+<th>Resultado esperado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>15/03/2027 19:59</code></td>
+<td>En plazo</td>
+</tr>
+<tr>
+<td><code>15/03/2027 20:00</code></td>
+<td>En plazo</td>
+</tr>
+<tr>
+<td><code>15/03/2027 20:01</code></td>
+<td>1 minuto de retraso</td>
+</tr>
+<tr>
+<td><code>16/03/2027 00:15</code></td>
+<td>255 minutos de retraso</td>
+</tr>
+</tbody>
+</table>
+<ul>
+<li><strong><abbr title="Actividades de clase.">AC</abbr> 645</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr>/ <abbr title="Se han instanciado objetos a partir de clases predefinidas.">CE2c</abbr> <abbr title="Se han incorporado y utilizado librerías de objetos.">CE2g</abbr> <abbr title="Se han utilizado constructores.">CE2h</abbr>/ <abbr title="Escala de valores.">IC1</abbr> / 1p). Días de clase</li>
+</ul>
+<p>Implementa <code>static int contarDiasDeClase(LocalDate inicio, LocalDate fin)</code>. Recorre el intervalo día a día contando ambos extremos. Para este ejercicio se consideran lectivos todos los días de lunes a viernes y se ignoran los festivos. Rechaza los intervalos invertidos.</p>
+<p>Del lunes 08/03/2027 al domingo 14/03/2027 hay 5 días de clase. Del sábado 13/03/2027 al domingo 14/03/2027 hay 0. Recuerda guardar en cada vuelta el resultado de <code>plusDays(1)</code>.</p>
+<ul>
+<li><strong><abbr title="Actividades de clase.">AC</abbr> 646</strong> (<abbr title="Escribe y prueba programas sencillos, reconociendo y aplicando los fundamentos de la programación orientada a objetos.">RA2</abbr>/ <abbr title="Se han instanciado objetos a partir de clases predefinidas.">CE2c</abbr> <abbr title="Se han incorporado y utilizado librerías de objetos.">CE2g</abbr> <abbr title="Se han utilizado constructores.">CE2h</abbr>/ <abbr title="Escala de valores.">IC1</abbr> / 1p). Agenda con arrays</li>
+</ul>
+<p>Crea un array de tipo <code>LocalDate[]</code> con las fechas 18/03/2027, 03/03/2027, 12/03/2027 y 25/03/2027. Utiliza <code>java.util.Arrays</code> para ordenar una copia y conserva el orden original. Muestra las fechas ordenadas en formato día/mes/año.</p>
+<p>Crea un método que reciba las fechas ordenadas y una fecha de referencia. Debe mostrar la primera cita igual o posterior a la referencia o un mensaje si ya no quedan citas.</p>
+<table>
+<thead>
+<tr>
+<th>Referencia</th>
+<th>Próxima cita</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>10/03/2027</td>
+<td>12/03/2027</td>
+</tr>
+<tr>
+<td>18/03/2027</td>
+<td>18/03/2027</td>
+</tr>
+<tr>
+<td>26/03/2027</td>
+<td>Sin citas pendientes</td>
+</tr>
+</tbody>
+</table>
+<!-- Resultados de Aprendizaje & Criterios de Evaluación -->
+<!-- Instrumentos de Evaluación -->
+<!-- Instrumentos de Calificación -->
+<!-- Tipo de actividades -->
+<!-- Otras abreviaciones -->
+
+
+
+
+
+
+
+
+
+
+
+
+                
+              </article>
+            </div>
+          
+          
+<script>var target=document.getElementById(location.hash.slice(1));target&&target.name&&(target.checked=target.name.startsWith("__tabbed_"))</script>
+        </div>
+        
+          <button type="button" class="md-top md-icon" data-md-component="top" hidden="">
+  
+  <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M13 20h-2V8l-5.5 5.5-1.42-1.42L12 4.16l7.92 7.92-1.42 1.42L13 8z"></path></svg>
+  Volver al principio
+</button>
+        
+      </main>
+      
+        <footer class="md-footer">
+  
+    
+      
+      <nav class="md-footer__inner md-grid" aria-label="Pie">
+        
+          
+          <a href="0613_Arrays.html" class="md-footer__link md-footer__link--prev" aria-label="Anterior: 6.13. Clase Arrays">
+            <div class="md-footer__button md-icon">
+              
+              <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M20 11v2H8l5.5 5.5-1.42 1.42L4.16 12l7.92-7.92L13.5 5.5 8 11z"></path></svg>
+            </div>
+            <div class="md-footer__title">
+              <span class="md-footer__direction">
+                Anterior
+              </span>
+              <div class="md-ellipsis">
+                6.13. Clase Arrays
+              </div>
+            </div>
+          </a>
+        
+        
+      </nav>
+    
+  
+  <div class="md-footer-meta md-typeset">
+    <div class="md-footer-meta__inner md-grid">
+      <div class="md-copyright">
+  
+    <div class="md-copyright__highlight">
+      2026-2027 Pablo Rabasco (by <a href="https://gines-lopez.github.io/" title="Web de Ginés López García" target="_blank" rel="noopener">Ginés López García</a>)
+    </div>
+  
+  
+</div>
+      
+        
+<div class="md-social">
+  
+    
+    
+    
+    
+    <a href="https://github.com/prabasco" target="_blank" rel="noopener" title="GitHub de Pablo Rabasco" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M173.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6m-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3m44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9M252.8 8C114.1 8 8 113.3 8 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C436.2 457.8 504 362.9 504 252 504 113.3 391.5 8 252.8 8M105.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1m-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7m32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1m-11.4-14.7c-1.6 1-1.6 3.6 0 5.9s4.3 3.3 5.6 2.3c1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="https://prabasco.github.io" target="_blank" rel="noopener" title="Apuntes de Pablo Rabasco" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 448 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M64 32C28.7 32 0 60.7 0 96v320c0 35.3 28.7 64 64 64h320c35.3 0 64-28.7 64-64V96c0-35.3-28.7-64-64-64zm32 104c0-13.3 10.7-24 24-24 137 0 248 111 248 248 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-110.5-89.5-200-200-200-13.3 0-24-10.7-24-24m0 96c0-13.3 10.7-24 24-24 83.9 0 152 68.1 152 152 0 13.3-10.7 24-24 24s-24-10.7-24-24c0-57.4-46.6-104-104-104-13.3 0-24-10.7-24-24m0 120a32 32 0 1 1 64 0 32 32 0 1 1-64 0"></path></svg>
+    </a>
+  
+    
+    
+    
+    
+    <a href="mailto:&lt;p.rabascorodriguez@edu.gva.es&gt;" target="_blank" rel="noopener" title="Correo electrónico de Pablo Rabasco" class="md-social__link">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><!--! Font Awesome Free 7.1.0 by @fontawesome - https://fontawesome.com License - https://fontawesome.com/license/free (Icons: CC BY 4.0, Fonts: SIL OFL 1.1, Code: MIT License) Copyright 2025 Fonticons, Inc.--><path d="M48 64C21.5 64 0 85.5 0 112c0 15.1 7.1 29.3 19.2 38.4l208 156a48 48 0 0 0 57.6 0l208-156c12.1-9.1 19.2-23.3 19.2-38.4 0-26.5-21.5-48-48-48zM0 196v188c0 35.3 28.7 64 64 64h384c35.3 0 64-28.7 64-64V196L313.6 344.8c-34.1 25.6-81.1 25.6-115.2 0z"></path></svg>
+    </a>
+  
+</div>
+      
+    </div>
+  </div>
+</footer>
+      
+    </div>
+    <div class="md-dialog" data-md-component="dialog">
+      <div class="md-dialog__inner md-typeset"></div>
+    </div>
+    
+    
+    
+      
+      
+      <script id="__config" type="application/json">{"annotate": null, "base": "../..", "features": ["header.autohide", "toc.integrate", "navigation.indexes", "navigation.top", "navigation.tracking", "navigation.footer", "toc.follow", "content.tooltips", "content.code.copy"], "search": "../../assets/javascripts/workers/search.2c215733.min.js", "tags": null, "translations": {"clipboard.copied": "Copiado al portapapeles", "clipboard.copy": "Copiar al portapapeles", "search.result.more.one": "1 m\u00e1s en esta p\u00e1gina", "search.result.more.other": "# m\u00e1s en esta p\u00e1gina", "search.result.none": "No se encontraron documentos", "search.result.one": "1 documento encontrado", "search.result.other": "# documentos encontrados", "search.result.placeholder": "Teclee para comenzar b\u00fasqueda", "search.result.term.missing": "Falta", "select.version": "Seleccionar versi\u00f3n"}, "version": null}</script>
+    
+    
+      <script src="../../assets/javascripts/bundle.d7400e89.min.js"></script>
+      
+        <script src="../../javascripts/mathjax.js"></script>
+      
+        <script src="https://unpkg.com/mathjax@3/es5/tex-mml-chtml.js"></script>
+      
+    
+  
+<script id="init-glightbox">const lightbox = GLightbox({"touchNavigation": true, "loop": false, "zoomable": true, "draggable": true, "openEffect": "zoom", "closeEffect": "zoom", "slideEffect": "slide"});
+document$.subscribe(()=>{ lightbox.reload(); });
+</script></body></html>
