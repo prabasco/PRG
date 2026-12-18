@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#introduccion-a-la-referencia-this" class="md-skip">
+        <a href="#la-referencia-this-en-java" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -1976,6 +1976,24 @@
         
       
       
+        <label class="md-nav__link md-nav__link--active" for="__toc">
+          
+  
+  
+  <span class="md-ellipsis">
+    
+  
+    6.9. This
+  
+
+    
+  </span>
+  
+  
+
+          <span class="md-nav__icon md-icon"></span>
+        </label>
+      
       <a href="069_This.html" class="md-nav__link md-nav__link--active">
         
   
@@ -1992,6 +2010,69 @@
   
 
       </a>
+      
+        
+
+<nav class="md-nav md-nav--secondary" aria-label="Tabla de contenidos">
+  
+  
+  
+    
+  
+  
+    <label class="md-nav__title" for="__toc">
+      <span class="md-nav__icon md-icon"></span>
+      Tabla de contenidos
+    </label>
+    <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
+      
+        <li class="md-nav__item">
+  <a href="#1-un-mismo-metodo-dos-objetos" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        1. Un mismo método, dos objetos
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-por-que-escribimos-thisgrupo-grupo" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. ¿Por qué escribimos this.grupo = grupo;?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-cuando-podemos-omitir-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. ¿Cuándo podemos omitir this?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-diferencia-entre-this-y-this" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Diferencia entre this y this(...)
+      
+    </span>
+  </a>
+  
+</li>
+      
+    </ul>
+  
+</nav>
       
     </li>
   
@@ -2162,48 +2243,173 @@
 
 
 
-<h1 id="introduccion-a-la-referencia-this">Introducción a la referencia this<a class="headerlink" href="#introduccion-a-la-referencia-this" title="Permanent link">¶</a></h1>
-<p>Cuando se llama a un método, se pasa automáticamente un argumento implícito que es una referencia al objeto invocado (es decir, el objeto sobre el que se llama el método). Esta referencia se llama <code>this</code>. </p>
-<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Potencia.java</label><label for="__tabbed_1_2">Potencia.java</label></div>
+<h1 id="la-referencia-this-en-java">La referencia <code>this</code> en Java<a class="headerlink" href="#la-referencia-this-en-java" title="Permanent link">¶</a></h1>
+<p>Ana y Luis están en el grupo A. Si ejecutamos <code>ana.cambiarGrupo("B")</code>, ¿por qué solo cambia de grupo Ana si los dos alumnos utilizan el mismo método?</p>
+<p>En Java, <strong><code>this</code> es una referencia al objeto actual</strong>. Dentro de un constructor, se refiere al objeto que se está inicializando. Dentro de un método de instancia, se refiere al objeto sobre el que se ha llamado al método.</p>
+<h2 id="1-un-mismo-metodo-dos-objetos">1. Un mismo método, dos objetos<a class="headerlink" href="#1-un-mismo-metodo-dos-objetos" title="Permanent link">¶</a></h2>
+<p>Crea los dos archivos en el mismo paquete y ejecuta <code>App.java</code>. Antes de ejecutar el programa, intenta predecir qué mostrará cada llamada a <code>mostrarDatos()</code>.</p>
+<div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="__tabbed_1_1" name="__tabbed_1" type="radio"><input id="__tabbed_1_2" name="__tabbed_1" type="radio"><div class="tabbed-labels"><label for="__tabbed_1_1">Alumno.java</label><label for="__tabbed_1_2">App.java</label></div>
 <div class="tabbed-content">
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Potencia</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
-</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
-</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="n">valor</span><span class="p">;</span>
-</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Potencia</span><span class="p">(</span><span class="kt">double</span><span class="w"> </span><span class="n">b</span><span class="p">,</span><span class="w"> </span><span class="kt">int</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="c1">//constructor con parámetros</span>
-</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">b</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
-</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">e</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">e</span><span class="p">;</span>
-</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">        </span><span class="n">valor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="mi">1</span><span class="p">;</span>
-</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="k">if</span><span class="p">(</span><span class="n">e</span><span class="w"> </span><span class="o">!=</span><span class="w"> </span><span class="mi">0</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-0-11"><span class="linenos" data-linenos="11 "></span><span class="w">            </span><span class="k">for</span><span class="p">(</span><span class="w"> </span><span class="p">;</span><span class="w"> </span><span class="n">e</span><span class="w"> </span><span class="o">&gt;</span><span class="w"> </span><span class="mi">0</span><span class="p">;</span><span class="w"> </span><span class="n">e</span><span class="o">--</span><span class="p">)</span>
-</span><span id="__span-0-12"><span class="linenos" data-linenos="12 "></span><span class="w">                </span><span class="k">this</span><span class="p">.</span><span class="na">valor</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">valor</span><span class="w"> </span><span class="o">*</span><span class="w"> </span><span class="n">b</span><span class="p">;</span>
-</span><span id="__span-0-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="p">}</span>
-</span><span id="__span-0-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-0-15"><span class="linenos" data-linenos="15 "></span>
-</span><span id="__span-0-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">double</span><span class="w"> </span><span class="nf">getPotencia</span><span class="p">(){</span>
-</span><span id="__span-0-17"><span class="linenos" data-linenos="17 "></span><span class="w">        </span><span class="k">return</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">valor</span><span class="p">;</span>
-</span><span id="__span-0-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-0-19"><span class="linenos" data-linenos="19 "></span><span class="p">}</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">Alumno</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">    </span><span class="kd">private</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">grupo</span><span class="p">;</span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Alumno</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="n">String</span><span class="w"> </span><span class="n">grupo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nombre</span><span class="p">;</span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">grupo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grupo</span><span class="p">;</span>
+</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cambiarGrupo</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">grupo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="k">this</span><span class="p">.</span><span class="na">grupo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grupo</span><span class="p">;</span>
+</span><span id="__span-0-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-13"><span class="linenos" data-linenos="13 "></span>
+</span><span id="__span-0-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">mostrarDatos</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-15"><span class="linenos" data-linenos="15 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" pertenece al grupo "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">grupo</span><span class="p">);</span>
+</span><span id="__span-0-16"><span class="linenos" data-linenos="16 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-17"><span class="linenos" data-linenos="17 "></span><span class="p">}</span>
 </span></code></pre></div>
 </div>
 <div class="tabbed-block">
-<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PotenciaApp</span><span class="w"> </span><span class="p">{</span>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">App</span><span class="w"> </span><span class="p">{</span>
 </span><span id="__span-1-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
-</span><span id="__span-1-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">        </span><span class="n">Potencia</span><span class="w"> </span><span class="n">x</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Potencia</span><span class="p">(</span><span class="mf">4.0</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-</span><span id="__span-1-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="n">Potencia</span><span class="w"> </span><span class="n">y</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Potencia</span><span class="p">(</span><span class="mf">2.5</span><span class="p">,</span><span class="w"> </span><span class="mi">1</span><span class="p">);</span>
-</span><span id="__span-1-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">        </span><span class="n">Potencia</span><span class="w"> </span><span class="n">z</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Potencia</span><span class="p">(</span><span class="mf">2.7</span><span class="p">,</span><span class="w"> </span><span class="mi">2</span><span class="p">);</span>
-</span><span id="__span-1-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">x</span><span class="p">.</span><span class="na">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" elevado a la potencia de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="na">e</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", es igual a: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">x</span><span class="p">.</span><span class="na">getPotencia</span><span class="p">());</span>
-</span><span id="__span-1-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">y</span><span class="p">.</span><span class="na">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" elevado a la potencia de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="na">e</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", es igual a: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">y</span><span class="p">.</span><span class="na">getPotencia</span><span class="p">());</span>
-</span><span id="__span-1-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">z</span><span class="p">.</span><span class="na">b</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" elevado a la potencia de "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">z</span><span class="p">.</span><span class="na">e</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">", es igual a: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">z</span><span class="p">.</span><span class="na">getPotencia</span><span class="p">());</span>
-</span><span id="__span-1-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="p">}</span>
-</span><span id="__span-1-10"><span class="linenos" data-linenos="10 "></span><span class="p">}</span>
+</span><span id="__span-1-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">ana</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">(</span><span class="s">"Ana"</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">);</span>
+</span><span id="__span-1-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="n">Alumno</span><span class="w"> </span><span class="n">luis</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">(</span><span class="s">"Luis"</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">);</span>
+</span><span id="__span-1-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-1-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="n">ana</span><span class="p">.</span><span class="na">mostrarDatos</span><span class="p">();</span>
+</span><span id="__span-1-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="n">luis</span><span class="p">.</span><span class="na">mostrarDatos</span><span class="p">();</span>
+</span><span id="__span-1-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-1-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">        </span><span class="n">ana</span><span class="p">.</span><span class="na">cambiarGrupo</span><span class="p">(</span><span class="s">"B"</span><span class="p">);</span>
+</span><span id="__span-1-10"><span class="linenos" data-linenos="10 "></span>
+</span><span id="__span-1-11"><span class="linenos" data-linenos="11 "></span><span class="w">        </span><span class="n">ana</span><span class="p">.</span><span class="na">mostrarDatos</span><span class="p">();</span>
+</span><span id="__span-1-12"><span class="linenos" data-linenos="12 "></span><span class="w">        </span><span class="n">luis</span><span class="p">.</span><span class="na">mostrarDatos</span><span class="p">();</span>
+</span><span id="__span-1-13"><span class="linenos" data-linenos="13 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-14"><span class="linenos" data-linenos="14 "></span><span class="p">}</span>
 </span></code></pre></div>
 </div>
 </div>
 </div>
-<p><code>this</code> se refiere al objeto sobre el que se llamó <code>getPotencia()</code>. Por lo tanto, <code>this.valor</code> se refiere a la copia del valor de ese objeto. Por ejemplo, si <code>getPotencia()</code> se hubiera invocado en <code>x</code>, <code>this</code> en la declaración anterior se habría estado refiriendo a <code>x</code>. Escribir la declaración sin usar <code>this</code> es solo una abreviatura.</p>
+<p><strong>Salida</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span>Ana pertenece al grupo A
+</span><span id="__span-2-2"><span class="linenos" data-linenos="2 "></span>Luis pertenece al grupo A
+</span><span id="__span-2-3"><span class="linenos" data-linenos="3 "></span>Ana pertenece al grupo B
+</span><span id="__span-2-4"><span class="linenos" data-linenos="4 "></span>Luis pertenece al grupo A
+</span></code></pre></div>
+<p>Cada llamada a <code>new Alumno(...)</code> crea un objeto con sus propios atributos. El código de <code>cambiarGrupo</code> es el mismo para todos los alumnos. Lo que cambia en cada llamada es el objeto al que se refiere <code>this</code>.</p>
+<table>
+<thead>
+<tr>
+<th>Llamada desde <code>main</code></th>
+<th>¿A qué objeto se refiere <code>this</code> dentro del método?</th>
+<th>Resultado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>ana.cambiarGrupo("B")</code></td>
+<td>Al objeto al que apunta <code>ana</code></td>
+<td>Su atributo <code>grupo</code> pasa a valer <code>"B"</code>.</td>
+</tr>
+<tr>
+<td><code>ana.mostrarDatos()</code></td>
+<td>Al objeto de Ana</td>
+<td>Se muestra el grupo B.</td>
+</tr>
+<tr>
+<td><code>luis.mostrarDatos()</code></td>
+<td>Al objeto de Luis</td>
+<td>Se muestra el grupo A.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="2-por-que-escribimos-thisgrupo-grupo">2. ¿Por qué escribimos <code>this.grupo = grupo;</code>?<a class="headerlink" href="#2-por-que-escribimos-thisgrupo-grupo" title="Permanent link">¶</a></h2>
+<p>En <code>cambiarGrupo</code> hay dos variables con el mismo nombre. Una pertenece al objeto y la otra es el parámetro del método.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cambiarGrupo</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">grupo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="k">this</span><span class="p">.</span><span class="na">grupo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">grupo</span><span class="p">;</span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos="3 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p>Al ejecutar <code>ana.cambiarGrupo("B")</code>, Java interpreta la asignación de la siguiente manera.</p>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Qué representa</th>
+<th>Valor al entrar en el método</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>this.grupo</code></td>
+<td>El atributo del objeto de Ana</td>
+<td><code>"A"</code></td>
+</tr>
+<tr>
+<td><code>grupo</code></td>
+<td>El parámetro recibido por el método</td>
+<td><code>"B"</code></td>
+</tr>
+</tbody>
+</table>
+<p>La asignación guarda el valor de la derecha en la variable de la izquierda. Cuando termina el método, el objeto de Ana conserva el grupo B.</p>
+<p>En el constructor, <code>this.grupo = grupo;</code> <strong>inicializa</strong> el atributo con el grupo que recibe el alumno al crearse. En <code>cambiarGrupo</code>, la misma instrucción <strong>actualiza</strong> el grupo de un alumno que ya existe.</p>
+<div class="admonition warning">
+<p class="admonition-title">Un error que compila</p>
+<p>Si escribes <code>grupo = grupo;</code>, ambos nombres se refieren al parámetro. El parámetro se asigna a sí mismo y el atributo queda intacto. Si cometes este error en <code>cambiarGrupo</code>, Ana seguirá en el grupo A.</p>
+</div>
+<h2 id="3-cuando-podemos-omitir-this">3. ¿Cuándo podemos omitir <code>this</code>?<a class="headerlink" href="#3-cuando-podemos-omitir-this" title="Permanent link">¶</a></h2>
+<p>Si ningún parámetro ni variable local oculta el atributo, podemos utilizar su nombre directamente. En <code>mostrarDatos()</code> estas dos instrucciones producen la misma salida.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-4-1"><span class="linenos" data-linenos="1 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="k">this</span><span class="p">.</span><span class="na">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" pertenece al grupo "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="k">this</span><span class="p">.</span><span class="na">grupo</span><span class="p">);</span>
+</span><span id="__span-4-2"><span class="linenos" data-linenos="2 "></span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">nombre</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="s">" pertenece al grupo "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">grupo</span><span class="p">);</span>
+</span></code></pre></div>
+<p>También podemos dar al parámetro un nombre diferente. Esta versión de <code>cambiarGrupo</code> funciona igual que la del primer ejemplo.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-5-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">cambiarGrupo</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">nuevoGrupo</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-5-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="n">grupo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">nuevoGrupo</span><span class="p">;</span>
+</span><span id="__span-5-3"><span class="linenos" data-linenos="3 "></span><span class="p">}</span>
+</span></code></pre></div>
+<div class="admonition info">
+<p class="admonition-title">¿Por qué no podemos usar this directamente en main?</p>
+<p>El método <code>main</code> del ejemplo es <code>static</code>. Se ejecuta sin un objeto actual y, por tanto, no dispone de <code>this</code>. Para cambiar el grupo de Ana desde <code>main</code> utilizamos la referencia <code>ana</code> y escribimos <code>ana.cambiarGrupo("B")</code>.</p>
+</div>
+<h2 id="4-diferencia-entre-this-y-this">4. Diferencia entre <code>this</code> y <code>this(...)</code><a class="headerlink" href="#4-diferencia-entre-this-y-this" title="Permanent link">¶</a></h2>
+<p>Supongamos que la mayoría de los alumnos empiezan en el grupo A. Podemos añadir a <code>Alumno</code> un segundo constructor que reciba únicamente el nombre y delegue en el constructor que ya tenemos.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-6-1"><span class="linenos" data-linenos="1 "></span><span class="kd">public</span><span class="w"> </span><span class="nf">Alumno</span><span class="p">(</span><span class="n">String</span><span class="w"> </span><span class="n">nombre</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-6-2"><span class="linenos" data-linenos="2 "></span><span class="w">    </span><span class="k">this</span><span class="p">(</span><span class="n">nombre</span><span class="p">,</span><span class="w"> </span><span class="s">"A"</span><span class="p">);</span>
+</span><span id="__span-6-3"><span class="linenos" data-linenos="3 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p>Ahora podemos crear alumnos de dos maneras dentro de <code>main</code>.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-7-1"><span class="linenos" data-linenos="1 "></span><span class="n">Alumno</span><span class="w"> </span><span class="n">eva</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">(</span><span class="s">"Eva"</span><span class="p">);</span>
+</span><span id="__span-7-2"><span class="linenos" data-linenos="2 "></span><span class="n">Alumno</span><span class="w"> </span><span class="n">hugo</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Alumno</span><span class="p">(</span><span class="s">"Hugo"</span><span class="p">,</span><span class="w"> </span><span class="s">"B"</span><span class="p">);</span>
+</span><span id="__span-7-3"><span class="linenos" data-linenos="3 "></span>
+</span><span id="__span-7-4"><span class="linenos" data-linenos="4 "></span><span class="n">eva</span><span class="p">.</span><span class="na">mostrarDatos</span><span class="p">();</span><span class="w">  </span><span class="c1">// Eva pertenece al grupo A</span>
+</span><span id="__span-7-5"><span class="linenos" data-linenos="5 "></span><span class="n">hugo</span><span class="p">.</span><span class="na">mostrarDatos</span><span class="p">();</span><span class="w"> </span><span class="c1">// Hugo pertenece al grupo B</span>
+</span></code></pre></div>
+<p>Al ejecutar <code>new Alumno("Eva")</code> se crea un único objeto. La llamada <code>this(nombre, "A")</code> utiliza el constructor de dos parámetros para inicializar ese mismo objeto.</p>
+<table>
+<thead>
+<tr>
+<th>Expresión</th>
+<th>Significado</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>this</code></td>
+<td>Referencia al objeto actual.</td>
+</tr>
+<tr>
+<td><code>this.grupo</code></td>
+<td>Acceso al atributo <code>grupo</code> del objeto actual.</td>
+</tr>
+<tr>
+<td><code>this.mostrarDatos()</code></td>
+<td>Llamada a un método del objeto actual.</td>
+</tr>
+<tr>
+<td><code>this(nombre, "A")</code></td>
+<td>Llamada desde un constructor a otro constructor de la misma clase.</td>
+</tr>
+</tbody>
+</table>
 <!-- Resultados de Aprendizaje & Criterios de Evaluación -->
 <!-- Instrumentos de Evaluación -->
 <!-- Instrumentos de Calificación -->
