@@ -89,7 +89,7 @@
     <div data-md-component="skip">
       
         
-        <a href="#destructores" class="md-skip">
+        <a href="#destructores-y-gestion-de-recursos-en-java" class="md-skip">
           Saltar a contenido
         </a>
       
@@ -1999,10 +1999,110 @@
     <ul class="md-nav__list" data-md-component="toc" data-md-scrollfix="">
       
         <li class="md-nav__item">
-  <a href="#finalizadores" class="md-nav__link">
+  <a href="#1-existen-los-destructores-en-java" class="md-nav__link">
     <span class="md-ellipsis">
       
-        Finalizadores
+        1. ¿Existen los destructores en Java?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#2-cuando-puede-recuperarse-la-memoria-de-un-objeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        2. ¿Cuándo puede recuperarse la memoria de un objeto?
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="2. ¿Cuándo puede recuperarse la memoria de un objeto?">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-dos-referencias-a-un-mismo-objeto" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo · Dos referencias a un mismo objeto
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#3-que-era-finalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        3. ¿Qué era finalize()?
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#4-cerrar-recursos-con-try-with-resources" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        4. Cerrar recursos con try-with-resources
+      
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="4. Cerrar recursos con try-with-resources">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-observar-cuando-se-llama-a-close" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo · Observar cuándo se llama a close()
+      
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#ejemplo-leer-la-primera-linea-de-un-fichero" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Ejemplo · Leer la primera línea de un fichero
+      
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#5-diferencias-entre-final-finally-y-finalize" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        5. Diferencias entre final, finally y finalize()
+      
+    </span>
+  </a>
+  
+</li>
+      
+        <li class="md-nav__item">
+  <a href="#documentacion" class="md-nav__link">
+    <span class="md-ellipsis">
+      
+        Documentación
       
     </span>
   </a>
@@ -2210,27 +2310,212 @@
 
 
 
-<h1 id="destructores">Destructores<a class="headerlink" href="#destructores" title="Permanent link">¶</a></h1>
-<p>En C++ los objetos se crean con new y para eliminarlos de la memoria se emplea la instrucción <code>delete</code>. Es decir, es responsabilidad del programador eliminar la memoria que ocupaban los objetos que se van a dejar de usar. La instrucción <code>delete</code> de C++ llama al destructor de la clase, que es una función que se encarga de eliminar adecuadamente el objeto.</p>
-<p>La sorpresa de los programadores de C++ que empiezan a trabajar en Java es que no hay instrucción <code>delete</code> en Java. La duda está entonces en determinar cuándo se libera la memoria que ocupa un objeto.</p>
-<p>En Java hay un recolector de basura (<code>garbage collector</code>) que se encarga de gestionar los objetos que se dejan de usar y de eliminarlos de memoria. Por lo general este proceso de recolección de basura trabaja cuando detecta que un objeto hace demasiado tiempo que no se utiliza en un programa. Se trata de una destrucción por defecto.</p>
-<p>Se puede forzar la eliminación de un objeto asignándole el valor <code>null</code>, pero eso no equivale al <code>delete</code> de C++ que eliminaba el objeto a la vez que liberaba la memoria. Con <code>null</code> la memoria no queda libre inmediatamente, sino que pasa un cierto tiempo impredecible hasta su vaciado.</p>
-<h2 id="finalizadores">Finalizadores<a class="headerlink" href="#finalizadores" title="Permanent link">¶</a></h2>
-<p><code>finalize()</code> es equivalente a los destructores en C++. Es un método que es llamado antes de eliminar definitivamente el objeto para hacer limpieza final.</p>
-<p>Este método de finalización puede generar problemas de rendimiento y no garantizan que su ejecución se produzca de forma inmediata. Su uso está totalmente desaconsejado (la versión 9 del JDK ha marcado el método <code>finalize()</code> como <code>Deprecated</code><sup id="fnref:1"><a class="footnote-ref" href="#fn:1">1</a></sup>).</p>
+<h1 id="destructores-y-gestion-de-recursos-en-java">Destructores y gestión de recursos en Java<a class="headerlink" href="#destructores-y-gestion-de-recursos-en-java" title="Permanent link">¶</a></h1>
+<p>Al estudiar los constructores vimos cómo se inicializa un objeto. ¿Qué ocurre cuando terminamos de utilizarlo? En Java conviene distinguir dos tareas.</p>
+<table>
+<thead>
+<tr>
+<th>Tarea</th>
+<th>¿Quién se encarga?</th>
+<th>¿Cuándo ocurre?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Recuperar la memoria que ocupa un objeto</td>
+<td>El recolector de basura de la máquina virtual de Java (JVM)</td>
+<td>Cuando el objeto ya no es alcanzable y el recolector recupera ese espacio, sin un plazo garantizado</td>
+</tr>
+<tr>
+<td>Cerrar un recurso, como un fichero abierto</td>
+<td>El programa, por ejemplo mediante <code>try-with-resources</code></td>
+<td>Al salir del bloque, incluso si se produce una excepción</td>
+</tr>
+</tbody>
+</table>
+<h2 id="1-existen-los-destructores-en-java">1. ¿Existen los destructores en Java?<a class="headerlink" href="#1-existen-los-destructores-en-java" title="Permanent link">¶</a></h2>
+<p>En C++, un <strong>destructor</strong> es una función especial que se ejecuta al terminar la vida de un objeto. Por ejemplo, el destructor de un objeto local con duración automática se ejecuta al salir de su ámbito. Para un objeto creado con <code>new</code> y gestionado manualmente, <code>delete</code> invoca al destructor y libera el almacenamiento.</p>
+<p><strong>Java no tiene destructores al estilo de C++ ni una instrucción <code>delete</code> para eliminar objetos.</strong> La JVM gestiona la memoria de los objetos mediante el recolector de basura (<em>garbage collector</em> o GC).</p>
+<h2 id="2-cuando-puede-recuperarse-la-memoria-de-un-objeto">2. ¿Cuándo puede recuperarse la memoria de un objeto?<a class="headerlink" href="#2-cuando-puede-recuperarse-la-memoria-de-un-objeto" title="Permanent link">¶</a></h2>
+<p>La clave es si el programa todavía puede llegar al objeto a través de alguna referencia. Un objeto puede llevar horas sin utilizarse y seguir siendo accesible, por ejemplo, porque está guardado en un array que el programa consultará más adelante.</p>
+<h3 id="ejemplo-dos-referencias-a-un-mismo-objeto">Ejemplo · Dos referencias a un mismo objeto<a class="headerlink" href="#ejemplo-dos-referencias-a-un-mismo-objeto" title="Permanent link">¶</a></h3>
+<p>Guarda el programa en <code>PruebaReferencias.java</code>.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-0-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PruebaReferencias</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-2"><span class="linenos" data-linenos=" 2 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-0-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="p">{</span><span class="mi">7</span><span class="p">,</span><span class="w"> </span><span class="mi">9</span><span class="p">,</span><span class="w"> </span><span class="mi">6</span><span class="p">};</span>
+</span><span id="__span-0-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="kt">int</span><span class="o">[]</span><span class="w"> </span><span class="n">copia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">notas</span><span class="p">;</span>
+</span><span id="__span-0-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-0-6"><span class="linenos" data-linenos=" 6 "></span><span class="w">        </span><span class="n">notas</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+</span><span id="__span-0-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="n">copia</span><span class="o">[</span><span class="mi">1</span><span class="o">]</span><span class="p">);</span><span class="w"> </span><span class="c1">// 9</span>
+</span><span id="__span-0-8"><span class="linenos" data-linenos=" 8 "></span>
+</span><span id="__span-0-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">        </span><span class="n">copia</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="kc">null</span><span class="p">;</span>
+</span><span id="__span-0-10"><span class="linenos" data-linenos="10 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-0-11"><span class="linenos" data-linenos="11 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p>Aunque la variable se llame <code>copia</code>, la asignación <code>copia = notas</code> copia la referencia. Solo existe un array.</p>
+<table>
+<thead>
+<tr>
+<th>Tras ejecutar…</th>
+<th><code>notas</code></th>
+<th><code>copia</code></th>
+<th>¿Podemos acceder al array?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>int[] copia = notas;</code></td>
+<td>Apunta al array</td>
+<td>Apunta al mismo array</td>
+<td>Sí, desde ambas variables</td>
+</tr>
+<tr>
+<td><code>notas = null;</code></td>
+<td><code>null</code></td>
+<td>Apunta al array</td>
+<td>Sí, desde <code>copia</code></td>
+</tr>
+<tr>
+<td><code>copia = null;</code></td>
+<td><code>null</code></td>
+<td><code>null</code></td>
+<td>En este ejemplo ya no queda ninguna referencia al array</td>
+</tr>
+</tbody>
+</table>
+<p>Cuando el array deja de ser alcanzable, la JVM puede reutilizar la memoria que ocupaba. El programa demuestra por qué sigue siendo posible leer el 9 después de asignar <code>null</code> a <code>notas</code>. El instante exacto en que se recupera la memoria queda a criterio de la JVM.</p>
+<div class="admonition warning">
+<p class="admonition-title">Asignar null no destruye el objeto</p>
+<p><code>notas = null;</code> cambia el valor de una variable. Tampoco <code>System.gc()</code> garantiza que se recupere la memoria de un objeto concreto. En el código habitual basta con dejar que las variables locales salgan de su ámbito si ya no se necesitan.</p>
+</div>
+<h2 id="3-que-era-finalize">3. ¿Qué era finalize()?<a class="headerlink" href="#3-que-era-finalize" title="Permanent link">¶</a></h2>
+<p>En código antiguo puedes encontrar el método <code>finalize()</code> de la clase <code>Object</code>. Algunas clases lo sobrescribían para intentar realizar tareas de limpieza cuando la JVM detectaba que un objeto había dejado de ser alcanzable.</p>
+<p>Un finalizador <strong>no equivale a un destructor</strong>. La JVM no garantiza que se ejecute a tiempo ni siquiera que llegue a ejecutarse antes de que termine el programa. Por ejemplo, un programa que confíe en <code>finalize()</code> para cerrar ficheros podría agotar el número de ficheros abiertos que admite el sistema.</p>
+<table>
+<thead>
+<tr>
+<th>Versión</th>
+<th>Cambio</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Java 9</td>
+<td><code>Object.finalize()</code> se marcó como obsoleto mediante <code>@Deprecated</code>.</td>
+</tr>
+<tr>
+<td>Java 18</td>
+<td>Se marcó para su futura eliminación mediante <code>forRemoval = true</code>.</td>
+</tr>
+</tbody>
+</table>
+<p><strong>En código nuevo, evita sobrescribir o llamar a <code>finalize()</code>.</strong> Invocarlo manualmente tampoco destruye el objeto. Si necesitas cerrar un recurso en un momento concreto, utiliza <code>try-with-resources</code>.</p>
+<h2 id="4-cerrar-recursos-con-try-with-resources">4. Cerrar recursos con try-with-resources<a class="headerlink" href="#4-cerrar-recursos-con-try-with-resources" title="Permanent link">¶</a></h2>
+<p>Un objeto que representa un fichero abierto ocupa memoria y puede mantener reservado un recurso del sistema operativo. Al terminar de trabajar con el fichero, interesa cerrarlo en ese momento.</p>
+<p>Desde Java 7, <code>try-with-resources</code> permite declarar un recurso entre los paréntesis de <code>try</code>. Si el recurso implementa la interfaz <code>AutoCloseable</code>, Java llama a su método <code>close()</code> al salir del bloque.</p>
+<h3 id="ejemplo-observar-cuando-se-llama-a-close">Ejemplo · Observar cuándo se llama a close()<a class="headerlink" href="#ejemplo-observar-cuando-se-llama-a-close" title="Permanent link">¶</a></h3>
+<p>Para ver el orden de ejecución sin depender de un fichero externo, vamos a simular una conexión. Guarda el código en <code>PruebaConexion.java</code>.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-1-1"><span class="linenos" data-linenos=" 1 "></span><span class="kd">class</span> <span class="nc">Conexion</span><span class="w"> </span><span class="kd">implements</span><span class="w"> </span><span class="n">AutoCloseable</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-2"><span class="linenos" data-linenos=" 2 "></span>
+</span><span id="__span-1-3"><span class="linenos" data-linenos=" 3 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="nf">Conexion</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-4"><span class="linenos" data-linenos=" 4 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"1. Conexión abierta"</span><span class="p">);</span>
+</span><span id="__span-1-5"><span class="linenos" data-linenos=" 5 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-6"><span class="linenos" data-linenos=" 6 "></span>
+</span><span id="__span-1-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">consultar</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"2. Consultando datos"</span><span class="p">);</span>
+</span><span id="__span-1-9"><span class="linenos" data-linenos=" 9 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-10"><span class="linenos" data-linenos="10 "></span>
+</span><span id="__span-1-11"><span class="linenos" data-linenos="11 "></span><span class="w">    </span><span class="nd">@Override</span>
+</span><span id="__span-1-12"><span class="linenos" data-linenos="12 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">close</span><span class="p">()</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-13"><span class="linenos" data-linenos="13 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"3. Conexión cerrada"</span><span class="p">);</span>
+</span><span id="__span-1-14"><span class="linenos" data-linenos="14 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-15"><span class="linenos" data-linenos="15 "></span><span class="p">}</span>
+</span><span id="__span-1-16"><span class="linenos" data-linenos="16 "></span>
+</span><span id="__span-1-17"><span class="linenos" data-linenos="17 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">PruebaConexion</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-18"><span class="linenos" data-linenos="18 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-19"><span class="linenos" data-linenos="19 "></span><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">Conexion</span><span class="w"> </span><span class="n">conexion</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="k">new</span><span class="w"> </span><span class="n">Conexion</span><span class="p">())</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-1-20"><span class="linenos" data-linenos="20 "></span><span class="w">            </span><span class="n">conexion</span><span class="p">.</span><span class="na">consultar</span><span class="p">();</span>
+</span><span id="__span-1-21"><span class="linenos" data-linenos="21 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-1-22"><span class="linenos" data-linenos="22 "></span>
+</span><span id="__span-1-23"><span class="linenos" data-linenos="23 "></span><span class="w">        </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"4. Fin del programa"</span><span class="p">);</span>
+</span><span id="__span-1-24"><span class="linenos" data-linenos="24 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-1-25"><span class="linenos" data-linenos="25 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p><strong>Salida</strong></p>
+<div class="language-text highlight"><pre><span></span><code><span id="__span-2-1"><span class="linenos" data-linenos="1 "></span>1. Conexión abierta
+</span><span id="__span-2-2"><span class="linenos" data-linenos="2 "></span>2. Consultando datos
+</span><span id="__span-2-3"><span class="linenos" data-linenos="3 "></span>3. Conexión cerrada
+</span><span id="__span-2-4"><span class="linenos" data-linenos="4 "></span>4. Fin del programa
+</span></code></pre></div>
+<p>El mensaje 3 aparece antes del 4 aunque en <code>main</code> no hayamos escrito <code>conexion.close()</code>. La estructura <code>try-with-resources</code> se encarga de esa llamada. El mensaje indica que se ha ejecutado <code>close()</code>, pero no permite saber cuándo se recuperará la memoria del objeto.</p>
+<h3 id="ejemplo-leer-la-primera-linea-de-un-fichero">Ejemplo · Leer la primera línea de un fichero<a class="headerlink" href="#ejemplo-leer-la-primera-linea-de-un-fichero" title="Permanent link">¶</a></h3>
+<p>Guarda el programa en <code>LeerFichero.java</code>. Crea un fichero <code>alumnos.txt</code> en el directorio desde el que ejecutas el programa y escribe <code>Ana García</code> en la primera línea.</p>
+<div class="language-java highlight"><pre><span></span><code><span id="__span-3-1"><span class="linenos" data-linenos=" 1 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.BufferedReader</span><span class="p">;</span>
+</span><span id="__span-3-2"><span class="linenos" data-linenos=" 2 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.io.IOException</span><span class="p">;</span>
+</span><span id="__span-3-3"><span class="linenos" data-linenos=" 3 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Files</span><span class="p">;</span>
+</span><span id="__span-3-4"><span class="linenos" data-linenos=" 4 "></span><span class="kn">import</span><span class="w"> </span><span class="nn">java.nio.file.Path</span><span class="p">;</span>
+</span><span id="__span-3-5"><span class="linenos" data-linenos=" 5 "></span>
+</span><span id="__span-3-6"><span class="linenos" data-linenos=" 6 "></span><span class="kd">public</span><span class="w"> </span><span class="kd">class</span> <span class="nc">LeerFichero</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-7"><span class="linenos" data-linenos=" 7 "></span><span class="w">    </span><span class="kd">public</span><span class="w"> </span><span class="kd">static</span><span class="w"> </span><span class="kt">void</span><span class="w"> </span><span class="nf">main</span><span class="p">(</span><span class="n">String</span><span class="o">[]</span><span class="w"> </span><span class="n">args</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-8"><span class="linenos" data-linenos=" 8 "></span><span class="w">        </span><span class="n">Path</span><span class="w"> </span><span class="n">ruta</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Path</span><span class="p">.</span><span class="na">of</span><span class="p">(</span><span class="s">"alumnos.txt"</span><span class="p">);</span>
+</span><span id="__span-3-9"><span class="linenos" data-linenos=" 9 "></span>
+</span><span id="__span-3-10"><span class="linenos" data-linenos="10 "></span><span class="w">        </span><span class="k">try</span><span class="w"> </span><span class="p">(</span><span class="n">BufferedReader</span><span class="w"> </span><span class="n">lector</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">Files</span><span class="p">.</span><span class="na">newBufferedReader</span><span class="p">(</span><span class="n">ruta</span><span class="p">))</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-11"><span class="linenos" data-linenos="11 "></span><span class="w">            </span><span class="n">String</span><span class="w"> </span><span class="n">linea</span><span class="w"> </span><span class="o">=</span><span class="w"> </span><span class="n">lector</span><span class="p">.</span><span class="na">readLine</span><span class="p">();</span>
+</span><span id="__span-3-12"><span class="linenos" data-linenos="12 "></span>
+</span><span id="__span-3-13"><span class="linenos" data-linenos="13 "></span><span class="w">            </span><span class="k">if</span><span class="w"> </span><span class="p">(</span><span class="n">linea</span><span class="w"> </span><span class="o">==</span><span class="w"> </span><span class="kc">null</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-14"><span class="linenos" data-linenos="14 "></span><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"El fichero está vacío."</span><span class="p">);</span>
+</span><span id="__span-3-15"><span class="linenos" data-linenos="15 "></span><span class="w">            </span><span class="p">}</span><span class="w"> </span><span class="k">else</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-16"><span class="linenos" data-linenos="16 "></span><span class="w">                </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Primer alumno = "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">linea</span><span class="p">);</span>
+</span><span id="__span-3-17"><span class="linenos" data-linenos="17 "></span><span class="w">            </span><span class="p">}</span>
+</span><span id="__span-3-18"><span class="linenos" data-linenos="18 "></span><span class="w">        </span><span class="p">}</span><span class="w"> </span><span class="k">catch</span><span class="w"> </span><span class="p">(</span><span class="n">IOException</span><span class="w"> </span><span class="n">e</span><span class="p">)</span><span class="w"> </span><span class="p">{</span>
+</span><span id="__span-3-19"><span class="linenos" data-linenos="19 "></span><span class="w">            </span><span class="n">System</span><span class="p">.</span><span class="na">out</span><span class="p">.</span><span class="na">println</span><span class="p">(</span><span class="s">"Error de entrada o salida: "</span><span class="w"> </span><span class="o">+</span><span class="w"> </span><span class="n">e</span><span class="p">.</span><span class="na">getMessage</span><span class="p">());</span>
+</span><span id="__span-3-20"><span class="linenos" data-linenos="20 "></span><span class="w">        </span><span class="p">}</span>
+</span><span id="__span-3-21"><span class="linenos" data-linenos="21 "></span><span class="w">    </span><span class="p">}</span>
+</span><span id="__span-3-22"><span class="linenos" data-linenos="22 "></span><span class="p">}</span>
+</span></code></pre></div>
+<p>Si el fichero contiene la línea indicada, se muestra <code>Primer alumno = Ana García</code>. Si el lector se ha abierto correctamente, Java intenta cerrarlo al salir del bloque, incluso si falla la lectura. El bloque <code>catch</code> permite informar de errores de apertura, lectura o cierre.</p>
+<h2 id="5-diferencias-entre-final-finally-y-finalize">5. Diferencias entre final, finally y finalize()<a class="headerlink" href="#5-diferencias-entre-final-finally-y-finalize" title="Permanent link">¶</a></h2>
+<table>
+<thead>
+<tr>
+<th>Término</th>
+<th>Qué es</th>
+<th>Para qué sirve</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>final</code></td>
+<td>Modificador</td>
+<td>En una variable, impide reasignarla una vez inicializada. Por ejemplo, <code>private final String modelo;</code>.</td>
+</tr>
+<tr>
+<td><code>finally</code></td>
+<td>Bloque asociado a <code>try</code></td>
+<td>Ejecuta instrucciones al salir del bloque protegido, tanto si la operación termina normalmente como si se produce una excepción.</td>
+</tr>
+<tr>
+<td><code>finalize()</code></td>
+<td>Método obsoleto de <code>Object</code></td>
+<td>Se utilizaba para intentar realizar tareas de limpieza. Está marcado para su eliminación.</td>
+</tr>
+</tbody>
+</table>
+<div class="admonition tip">
+<p class="admonition-title">Regla práctica</p>
+<p>Si creas un array o un objeto corriente, la JVM gestiona su memoria. Si abres un fichero o una conexión que debes cerrar, utiliza <code>try-with-resources</code> siempre que el recurso implemente <code>AutoCloseable</code>.</p>
+</div>
+<h2 id="documentacion">Documentación<a class="headerlink" href="#documentacion" title="Permanent link">¶</a></h2>
+<ul>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/Object.html#finalize()">Object.finalize() y su estado en Java 21</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/System.html#gc()">System.gc() y las garantías de la JVM</a></li>
+<li><a href="https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/lang/AutoCloseable.html">AutoCloseable y el método close()</a></li>
+</ul>
 <!-- Resultados de Aprendizaje & Criterios de Evaluación -->
 <!-- Instrumentos de Evaluación -->
 <!-- Instrumentos de Calificación -->
 <!-- Tipo de actividades -->
 <!-- Otras abreviaciones -->
-<div class="footnote">
-<hr>
-<ol>
-<li id="fn:1">
-<p>La directiva <code>deprecated</code> permite indicar que una función, tipo o cualquier otro identificador puede que deje de admitirse en una versión futura o que no se deba seguir utilizando.&nbsp;<a class="footnote-backref" href="#fnref:1" title="Jump back to footnote 1 in the text">↩</a></p>
-</li>
-</ol>
-</div>
 
 
 
